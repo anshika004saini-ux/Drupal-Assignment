@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Contains the Hello World module.
+ */
+
+/**
+ * Implements hook_help().
+ */
+function hello_world_help($route_name, $route_match) {
+  if ($route_name === 'help.page.hello_world') {
+    return '<p>' . t('This is the Hello World custom module.') . '</p>';
+  }
+}
