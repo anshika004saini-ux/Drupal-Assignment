@@ -1,43 +1,37 @@
-# Drupal Assignment 1
+# Drupal 11 Assignment 1
 
 ## Project Overview
 
-This project demonstrates the setup and configuration of a Drupal 11 website using Lando and Composer. It covers contributed modules, Drush commands, configuration management, Git version control, custom module development, and PHP code quality checks using PHPCS.
+This project demonstrates the setup and configuration of a Drupal 11 application using Lando, Composer, Drush, and Git. It includes contributed modules, configuration management, a custom Drupal module, and PHP coding-standard validation using PHPCS.
 
 ## Technology Stack
 
-- Drupal 11.4.13
-- PHP 8.4
-- MySQL 8.0
-- Composer 2.9.5
-- Lando 3.26.9
-- Drush 13.8.1
-- Git and GitHub
-- PHP_CodeSniffer (PHPCS)
-- Drupal Coding Standard
-- DrupalPractice Coding Standard
+- **CMS:** Drupal 11
+- **Local Development:** Lando
+- **PHP:** 8.4
+- **Database:** MySQL 8.0
+- **Dependency Management:** Composer 2
+- **Command-Line Tool:** Drush 13
+- **Coding Standards:** PHP_CodeSniffer (PHPCS), Drupal, DrupalPractice
+- **Version Control:** Git and GitHub
 
 ## Prerequisites
 
-Install the following tools before setting up the project:
+Ensure the following tools are installed:
 
 - Docker Desktop
-- WSL 2 with Ubuntu
 - Lando
 - Git
 - Composer
+- WSL (Ubuntu) or a compatible terminal
 
 ## Project Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/anshika004saini-ux/Drupal-Assignment.git
-```
+git clone -b feature/drupal-assignment-1 https://github.com/anshika004saini-ux/Drupal-Assignment.git
 
-Navigate to the project directory:
-
-```bash
 cd Drupal-Assignment
 ```
 
@@ -47,118 +41,142 @@ cd Drupal-Assignment
 lando start
 ```
 
-This starts the application and database containers defined in `.lando.yml`.
+This starts the Drupal application and MySQL database containers.
 
 ### 3. Install Composer Dependencies
 
-Run Composer from the WSL Ubuntu environment:
-
 ```bash
-composer install
+lando composer install
 ```
 
-This installs the dependencies using the versions specified in `composer.lock`, including Drupal, Drush, contributed modules, and development dependencies.
+This installs Drupal core, Drush, contributed modules, and other project dependencies defined in `composer.lock`.
 
-The Composer dependency resolution platform is configured for PHP 8.4.
-
-### 4. Configure Drupal
-
-Drupal requires a local settings file containing the database connection details.
-
-Use the Lando-generated settings configuration where available. Do not overwrite an existing Lando-configured `settings.php` with Drupal's default settings file.
-
-Ensure the public files directory exists:
-
-```bash
-mkdir -p web/sites/default/files
-```
-
-The local `settings.php` and uploaded files are excluded from Git.
-
-### 5. Verify the Drupal Environment
+### 4. Verify the Drupal Environment
 
 ```bash
 lando drush status
 ```
 
-This command displays Drupal version, PHP version, Drush version, database connection, and configuration directory information.
+Check that Drupal can bootstrap successfully and that the database connection is available.
 
-### 6. Import Configuration
+### 5. Verify Configuration Sync Settings
 
-After Drupal is installed and its database connection is configured, import the exported configuration:
+The Drupal configuration sync directory is configured in `web/sites/default/settings.php`:
+
+```php
+$settings['config_sync_directory'] = '../config/sync';
+```
+
+Ensure the local settings file contains the correct Lando database configuration and the configuration sync directory setting. Local settings files are not committed to Git.
+
+### 6. Import Existing Configuration
+
+After the Drupal site is installed and the database is configured, import the committed configuration:
 
 ```bash
 lando drush cim -y
 lando drush cr
 ```
 
-- `cim` imports configuration from the sync directory.
-- `cr` rebuilds Drupal's cache.
+This imports configuration from `config/sync` and rebuilds Drupal caches.
 
-**Fresh installation note:** The fresh-clone installation procedure has not yet been validated end to end. The commands above describe configuration import into an installed Drupal site; they do not replace the initial Drupal installation process.
+## Lando Configuration
+
+The project uses the following `.lando.yml` configuration:
+
+```yaml
+name: drupal-assignment
+recipe: drupal11
+config:
+  php: "8.4"
+  via: apache:2.4
+  database: mysql:8.0
+  composer_version: 2-latest
+  drush: ^13
+  webroot: web
+```
 
 ## Contributed Modules
 
-The following contributed modules and dependencies are included in the project:
+The following contributed modules were installed using Composer and enabled using Drush.
 
 | Module | Purpose |
 |---|---|
-| Admin Toolbar | Improves Drupal administration navigation. |
-| Admin Toolbar Extra Tools | Adds additional administration shortcuts. |
-| Pathauto | Automatically generates URL aliases. |
-| Token | Provides reusable tokens used by other modules. |
-| Chaos Tool Suite (CTools) | Provides APIs and utilities used by contributed modules. |
+| Admin Toolbar | Provides an improved administrative toolbar with dropdown menus. |
+| Admin Toolbar Extra Tools | Adds additional administrative shortcuts. |
+| Pathauto | Automatically generates URL aliases for Drupal content. |
+| Token | Provides reusable dynamic tokens used by other modules. |
+| Chaos Tool Suite (CTools) | Provides supporting APIs and tools used by contributed modules. |
 
-Modules are managed through Composer and enabled using Drush.
-
-Example commands:
+### Installation Commands
 
 ```bash
+lando composer require drupal/admin_toolbar
 lando drush en admin_toolbar admin_toolbar_tools -y
+
+lando composer require drupal/pathauto
 lando drush en pathauto -y
 ```
 
+Token and CTools were installed as dependencies.
+
 ## Drush Commands
 
-| Command | Purpose |
+The following Drush commands were practised during the assignment.
+
+| Command | Description |
 |---|---|
-| `lando drush status` | Displays Drupal and environment information. |
-| `lando drush cr` | Rebuilds Drupal cache. |
+| `lando drush status` | Displays Drupal, PHP, Drush, and database status. |
+| `lando drush cr` | Rebuilds Drupal caches. |
 | `lando drush uli` | Generates a one-time login link. |
-| `lando drush cex -y` | Exports configuration. |
-| `lando drush cim -y` | Imports configuration. |
-| `lando drush cget system.site` | Reads a configuration value. |
+| `lando drush cex -y` | Exports active configuration to the sync directory. |
+| `lando drush cim -y` | Imports configuration from the sync directory. |
+| `lando drush cget system.site` | Displays a configuration value. |
 | `lando drush cset system.site slogan "Learning Drupal 11"` | Updates the site slogan. |
-| `lando drush watchdog:show` | Displays recent log messages. |
-| `lando drush updb` | Runs pending database updates. |
+| `lando drush watchdog:show` | Displays recent Drupal log messages. |
+| `lando drush updb -y` | Runs pending database updates. |
 
 ## Configuration Management
 
-Drupal configuration is stored in:
+Drupal configuration management was configured to store exported configuration in:
 
 ```text
 config/sync/
 ```
 
-This directory contains exported YAML files representing Drupal site configuration.
+The configuration sync directory is defined in `web/sites/default/settings.php`.
 
-The following commands are used for configuration management:
+Important commands:
+
+**Export configuration:**
 
 ```bash
 lando drush cex -y
+```
+
+**Import configuration:**
+
+```bash
 lando drush cim -y
 ```
 
-- Configuration Export (`cex`) saves active configuration into the sync directory.
-- Configuration Import (`cim`) imports configuration from the sync directory.
+**View site configuration:**
 
-The exported configuration is included in Git so it can be shared across environments.
+```bash
+lando drush cget system.site
+```
 
-## Custom Module
+**Update site configuration:**
 
-A sample custom module named `Hello World` was created for PHPCS practice.
+```bash
+lando drush cset system.site slogan "Learning Drupal 11"
+```
 
-Location:
+Exported configuration files are tracked in Git so that configuration changes can be shared and reproduced across environments.
+
+## Custom Module: Hello World
+
+A custom Drupal module named `hello_world` was created under:
 
 ```text
 web/modules/custom/hello_world/
@@ -166,60 +184,144 @@ web/modules/custom/hello_world/
 
 The module contains:
 
-- `hello_world.info.yml`
-- `hello_world.module`
+- `hello_world.info.yml` – Defines the custom module.
+- `hello_world.module` – Implements `hook_help()` to display a help message.
 
-It implements `hook_help()` to provide a simple help message on the module's help page.
+The module was enabled using:
 
-## PHPCS Configuration
+```bash
+lando drush en hello_world -y
+```
 
-The project includes the following development dependencies:
+The module's help page can be accessed at:
 
-- Drupal Coder
+```text
+/admin/help/hello_world
+```
+
+## PHP CodeSniffer (PHPCS)
+
+PHPCS and Drupal coding standards were configured using Composer.
+
+Installed development tools include:
+
 - PHP_CodeSniffer
-- Composer PHPCS installer
+- Drupal Coder
+- Drupal coding standard
+- DrupalPractice coding standard
 
-Available coding standards were checked using:
+To verify the available coding standards:
 
 ```bash
 vendor/bin/phpcs -i
 ```
 
-Run the Drupal coding standard:
+### Run Drupal Coding Standard
 
 ```bash
 vendor/bin/phpcs --standard=Drupal --extensions=module web/modules/custom/hello_world
 ```
 
-Run the DrupalPractice coding standard:
+### Run DrupalPractice Coding Standard
 
 ```bash
 vendor/bin/phpcs --standard=DrupalPractice --extensions=module web/modules/custom/hello_world
 ```
 
-Both checks were run against the sample custom module and completed without reported coding-standard violations.
+Both checks completed without coding standard violations for the sample custom module.
+
+## Fresh Clone Validation
+
+The project was tested separately using a fresh clone to verify that the environment and committed configuration could be reproduced.
+
+The validation included:
+
+- Cloning the repository into a separate directory.
+- Starting the Lando environment using `lando start`.
+- Installing project dependencies using `lando composer install`.
+- Checking Drupal bootstrap and database connectivity using `lando drush status`.
+- Importing configuration using `lando drush cim -y`.
+- Verifying the contributed modules and custom module.
+- Running database updates using `lando drush updb -y`.
+- Confirming that no pending database updates remained.
 
 ## Git Workflow
 
-The project uses Git for version control.
+The assignment was developed using a dedicated feature branch.
 
-Feature branch:
+To switch to the existing feature branch:
 
-```text
-feature/drupal-assignment-1
+```bash
+git checkout feature/drupal-assignment-1
 ```
 
-Project changes are committed and pushed to the GitHub repository through this feature branch.
+Changes were committed and pushed to GitHub.
 
-## Repository
+**Repository:**
 
-[Drupal Assignment 1 – GitHub Repository](https://github.com/anshika004saini-ux/Drupal-Assignment)
+https://github.com/anshika004saini-ux/Drupal-Assignment
 
-## Notes
+**Pull Request:**
 
-- `.lando.yml` defines the local development environment.
-- `composer.json` and `composer.lock` manage project dependencies.
-- `.gitignore` excludes generated and environment-specific files.
-- `config/sync` stores exported Drupal configuration.
-- Local settings and uploaded files are not committed to Git.
-- Fresh-clone installation and configuration import should be validated before considering the setup fully reproducible.
+https://github.com/anshika004saini-ux/Drupal-Assignment/pull/1
+
+## AI Usage
+
+AI was used as a learning assistant to understand Drupal concepts, commands, configuration management, and errors encountered during development. Commands and implementation steps were reviewed and executed manually.
+
+The following reusable tutor prompts demonstrate the AI-assisted learning approach.
+
+### Prompt 1: Drupal 11 and Lando Setup
+
+```text
+Act as a Drupal 11 mentor for a beginner.
+
+Guide me through setting up a Drupal 11 project using Composer and Lando with the drupal11 recipe.
+
+Explain the purpose of each command before asking me to execute it. Guide me through the project setup, Lando configuration, Composer dependencies, and Drupal installation.
+
+Give me only one step at a time. Wait for my terminal output before proceeding. If an error occurs, explain its cause and help me troubleshoot it.
+
+Do not write automation scripts or complete the assignment on my behalf. Help me understand what I am doing.
+```
+
+### Prompt 2: Git, Composer, Contributed Modules, and Drush
+
+```text
+Act as an experienced Drupal developer and guide me through the following Drupal 11 tasks:
+
+1. Initialize and configure a Git repository.
+2. Create a Drupal-compatible .gitignore file.
+3. Create and work on a feature branch.
+4. Install Admin Toolbar and Pathauto using Composer.
+5. Enable contributed modules using Drush.
+6. Practise important Drush commands, including status, cr, uli, cex, cim, cget, cset, watchdog:show, and updb.
+
+Explain each command, its purpose, and its expected output in beginner-friendly language.
+
+Give me one command at a time and wait for my output. Help me understand the underlying Drupal concepts instead of simply providing commands to copy.
+```
+
+### Prompt 3: Configuration Management, Custom Modules, and PHPCS
+
+```text
+Act as a Drupal 11 technical mentor.
+
+Guide me through these tasks step by step:
+
+1. Configure Drupal configuration management using config/sync.
+2. Understand configuration export and import using Drush.
+3. Create a simple custom Drupal module.
+4. Understand and implement hook_help().
+5. Install and configure PHP_CodeSniffer and Drupal Coder.
+6. Run Drupal and DrupalPractice coding standards against the custom module.
+7. Prepare a README.md and validate the project using a fresh Git clone.
+
+Explain the purpose of every file, configuration setting, and command. Wait for my output after each step.
+
+Help me verify relevant implementation details against official Drupal documentation at drupal.org. Do not assume a task is complete without checking its result.
+```
+
+## Project Outcome
+
+The assignment demonstrates a Drupal 11 development environment configured with Lando, Composer, and Drush; contributed and custom modules; configuration management; Git-based version control; and PHPCS validation using Drupal coding standards.
