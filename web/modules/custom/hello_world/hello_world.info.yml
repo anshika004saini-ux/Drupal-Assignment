@@ -1,0 +1,5 @@
+name: Hello World
+type: module
+description: 'A sample custom module for PHPCS practice.'
+core_version_requirement: ^11
+package: Custom
