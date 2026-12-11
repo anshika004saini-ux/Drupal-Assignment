@@ -1,0 +1,23 @@
+uuid: 6545becb-b890-44ec-87e5-7c29ef9244e6
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:cecbd545-5c4e-44e1-985d-b7b22a58f30b'
+  module:
+    - block_content
+  theme:
+    - olivero
+id: olivero_infocustoday
+theme: olivero
+region: sidebar
+weight: 0
+provider: null
+plugin: 'block_content:cecbd545-5c4e-44e1-985d-b7b22a58f30b'
+settings:
+  id: 'block_content:cecbd545-5c4e-44e1-985d-b7b22a58f30b'
+  label: 'In Focus Today'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

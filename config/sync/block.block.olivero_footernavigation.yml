@@ -1,0 +1,25 @@
+uuid: 52da9bfc-0b06-4f0e-bc99-13e6065d9291
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer-navigation
+  module:
+    - system
+  theme:
+    - olivero
+id: olivero_footernavigation
+theme: olivero
+region: footer_bottom
+weight: -7
+provider: null
+plugin: 'system_menu_block:footer-navigation'
+settings:
+  id: 'system_menu_block:footer-navigation'
+  label: 'Explore BBC News'
+  label_display: visible
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility: {  }

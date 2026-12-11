@@ -1,6 +1,6 @@
-uuid: debb5dff-3c68-4d92-8efe-d87bfb99059e
+uuid: 1b336ddf-a104-408f-ba10-14cfd0e5d244
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - system.menu.main
@@ -12,8 +12,8 @@ _core:
   default_config_hash: KWAiziL39uEzmOJEql_wbUP2RtqGceL3WM2CfxhMelE
 id: olivero_main_menu
 theme: olivero
-region: primary_menu
-weight: 0
+region: secondary_menu
+weight: -4
 provider: null
 plugin: 'system_menu_block:main'
 settings:
@@ -23,5 +23,5 @@ settings:
   provider: system
   level: 1
   depth: 2
-  expand_all_items: true
+  expand_all_items: false
 visibility: {  }

@@ -1,0 +1,11 @@
+uuid: 7716839c-6ed7-4f47-94ca-ba252156ec64
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.card
+label: Card
+description: 'Homepage and category news cards'
+targetEntityType: node
+cache: true

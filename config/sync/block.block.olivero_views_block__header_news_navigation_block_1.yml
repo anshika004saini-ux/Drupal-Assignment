@@ -1,0 +1,24 @@
+uuid: 7734117c-6e35-47fe-9589-c77043e8ef4a
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.header_news_navigation
+  module:
+    - views
+  theme:
+    - olivero
+id: olivero_views_block__header_news_navigation_block_1
+theme: olivero
+region: sidebar
+weight: 0
+provider: null
+plugin: 'views_block:header_news_navigation-block_1'
+settings:
+  id: 'views_block:header_news_navigation-block_1'
+  label: 'Explore News Categories'
+  label_display: visible
+  provider: views
+  views_label: 'Explore News Categories'
+  items_per_page: null
+visibility: {  }

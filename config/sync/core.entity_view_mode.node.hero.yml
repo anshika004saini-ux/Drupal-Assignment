@@ -1,0 +1,11 @@
+uuid: 5a269977-aff2-48c3-b156-f395253c11fa
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.hero
+label: Hero
+description: 'Featured lead story'
+targetEntityType: node
+cache: true

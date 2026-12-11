@@ -1,14 +1,14 @@
 _core:
   default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
 langcode: en
-uuid: 635fb6d3-aaa3-4891-bb01-56b9f22faf5c
-name: 'Drupal Assignment'
+uuid: 8083e16c-332e-4067-8133-8b4b31ac44b1
+name: 'Drupal News'
 mail: anshika004saini@gmail.com
-slogan: 'Learning Drupal 11'
+slogan: ''
 page:
   403: ''
   404: ''
-  front: /node
+  front: /news-homepage
 admin_compact_mode: false
 weight_select_max: 100
 default_langcode: en

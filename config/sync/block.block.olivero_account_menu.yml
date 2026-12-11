@@ -1,4 +1,4 @@
-uuid: bb148e2f-65fb-471a-880e-cea993982684
+uuid: d7886ddc-91ab-4bfb-9067-037f1ce4014f
 langcode: en
 status: true
 dependencies:
@@ -13,7 +13,7 @@ _core:
 id: olivero_account_menu
 theme: olivero
 region: secondary_menu
-weight: -4
+weight: -6
 provider: null
 plugin: 'system_menu_block:account'
 settings:
@@ -23,5 +23,5 @@ settings:
   provider: system
   level: 1
   depth: 1
-  expand_all_items: false
+  expand_all_items: true
 visibility: {  }
