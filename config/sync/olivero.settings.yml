@@ -8,7 +8,8 @@ features:
   favicon: true
   node_user_picture: false
 logo:
+  path: 'public://bbc logo (2)_0_0.png'
   use_default: false
 mobile_menu_all_widths: 0
-site_branding_bg_color: default
-base_primary_color: '#1b9ae4'
+site_branding_bg_color: white
+base_primary_color: '#BB1919'

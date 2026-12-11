@@ -1,0 +1,15 @@
+uuid: f1f6a497-a475-4ec7-928e-f3b4d725d307
+langcode: en
+status: true
+dependencies: {  }
+name: news_thumbnail
+label: 'News Thumbnail'
+effects:
+  250f93a9-19f5-46b5-8892-604943db178e:
+    uuid: 250f93a9-19f5-46b5-8892-604943db178e
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 480
+      height: 320
+      anchor: center-center

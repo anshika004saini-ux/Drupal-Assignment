@@ -1,0 +1,23 @@
+uuid: bd3ad838-26a9-48d5-a8ad-a68343e428ca
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:73cdfb8a-3ced-4e0f-a006-533a3513cd39'
+  module:
+    - block_content
+  theme:
+    - olivero
+id: olivero_footercopyright
+theme: olivero
+region: footer_bottom
+weight: -6
+provider: null
+plugin: 'block_content:73cdfb8a-3ced-4e0f-a006-533a3513cd39'
+settings:
+  id: 'block_content:73cdfb8a-3ced-4e0f-a006-533a3513cd39'
+  label: 'Footer Copyright.'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

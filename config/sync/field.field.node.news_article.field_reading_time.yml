@@ -1,0 +1,23 @@
+uuid: 6524e71b-53fb-40b6-a5b7-246c4577a130
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_reading_time
+    - node.type.news_article
+id: node.news_article.field_reading_time
+field_name: field_reading_time
+entity_type: node
+bundle: news_article
+label: 'Reading Time'
+description: 'Enter the estimated reading time in minutes.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ' min read'
+field_type: integer

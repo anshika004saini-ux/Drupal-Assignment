@@ -1,0 +1,23 @@
+uuid: d03f1988-a4ac-4999-b886-230922d5d391
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.news_category
+  module:
+    - taxonomy
+id: news_category_url_pattern
+label: 'News Category URL Patternterm[term:name]'
+type: 'canonical_entities:taxonomy_term'
+pattern: '/category/[term:name]'
+selection_criteria:
+  ee18e73c-321c-4f9c-901b-f99d61a9aedc:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      news_category: news_category
+selection_logic: and
+weight: -5
+relationships: {  }

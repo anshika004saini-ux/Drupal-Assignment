@@ -1,0 +1,33 @@
+uuid: e94892a4-ec76-4665-acd1-a3b8064bd393
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.restricted_html
+    - node.type.news_article
+    - workflows.workflow.editorial
+  module:
+    - content_moderation
+    - filter
+    - node
+id: editor
+label: Editor
+weight: 6
+is_admin: false
+permissions:
+  - 'access content overview'
+  - 'create news_article content'
+  - 'delete any news_article content'
+  - 'delete own news_article content'
+  - 'edit any news_article content'
+  - 'edit own news_article content'
+  - 'use editorial transition approve_article'
+  - 'use editorial transition archive'
+  - 'use editorial transition create_new_draft'
+  - 'use editorial transition published_article'
+  - 'use editorial transition request_changes'
+  - 'use editorial transition submit_for_review'
+  - 'use text format restricted_html'
+  - 'view any unpublished content'
+  - 'view latest version'
+  - 'view own unpublished content'

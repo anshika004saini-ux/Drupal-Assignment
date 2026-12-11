@@ -1,0 +1,11 @@
+uuid: 3d280661-12c8-4ed2-85da-de1633843663
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.category_compact
+label: 'Category Compact'
+description: null
+targetEntityType: node
+cache: true

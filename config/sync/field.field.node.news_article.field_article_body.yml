@@ -1,0 +1,24 @@
+uuid: f1ed032a-4cc4-4c9e-b274-72719cbb0e16
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_article_body
+    - filter.format.basic_html
+    - node.type.news_article
+  module:
+    - text
+id: node.news_article.field_article_body
+field_name: field_article_body
+entity_type: node
+bundle: news_article
+label: 'Article Body'
+description: 'Enter the full text of the news article.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

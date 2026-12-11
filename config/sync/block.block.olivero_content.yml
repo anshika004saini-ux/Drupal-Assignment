@@ -1,4 +1,4 @@
-uuid: 5ef49c24-832c-4ac5-b01b-8802a0594a87
+uuid: e328b4fc-724b-476d-8b7a-bef5aee34370
 langcode: en
 status: true
 dependencies:
@@ -11,7 +11,7 @@ _core:
 id: olivero_content
 theme: olivero
 region: content
-weight: 0
+weight: -6
 provider: null
 plugin: system_main_block
 settings:

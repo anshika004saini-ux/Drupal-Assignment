@@ -1,0 +1,25 @@
+uuid: 36fb3468-e32a-4c5e-b1fa-7c872905c178
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.related_news.field_related_article
+    - paragraphs.paragraphs_type.related_news
+id: paragraph.related_news.default
+targetEntityType: paragraph
+bundle: related_news
+mode: default
+content:
+  field_related_article:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
