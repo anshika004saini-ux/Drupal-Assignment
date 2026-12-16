@@ -9,7 +9,7 @@ dependencies:
 id: olivero_searchform
 theme: olivero
 region: sidebar
-weight: 0
+weight: -11
 provider: null
 plugin: search_form_block
 settings:

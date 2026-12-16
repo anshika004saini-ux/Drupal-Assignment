@@ -9,13 +9,13 @@ definitions:
     enabled: true
   user__page:
     menu_name: account
-    parent: 'menu_link_content:4ada9434-f936-403f-acf5-137184e7c756'
-    weight: -10
+    parent: 'menu_link_content:b4481869-b165-466d-9f68-cf44439171d6'
+    weight: -50
     expanded: false
     enabled: true
   user__logout:
     menu_name: account
-    parent: 'menu_link_content:4ada9434-f936-403f-acf5-137184e7c756'
-    weight: 10
+    parent: 'menu_link_content:b4481869-b165-466d-9f68-cf44439171d6'
+    weight: -48
     expanded: false
     enabled: true

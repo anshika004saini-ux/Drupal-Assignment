@@ -1,0 +1,24 @@
+uuid: b2670864-3754-4c1d-8b4e-639ca786518b
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.category_article_statistics
+  module:
+    - views
+  theme:
+    - olivero
+id: olivero_views_block__category_article_statistics_block_1
+theme: olivero
+region: sidebar
+weight: -9
+provider: null
+plugin: 'views_block:category_article_statistics-block_1'
+settings:
+  id: 'views_block:category_article_statistics-block_1'
+  label: 'Our News Coverage'
+  label_display: visible
+  provider: views
+  views_label: 'Our News Coverage'
+  items_per_page: null
+visibility: {  }

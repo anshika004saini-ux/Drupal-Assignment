@@ -1,6 +1,6 @@
 uuid: 7734117c-6e35-47fe-9589-c77043e8ef4a
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - views.view.header_news_navigation
@@ -11,7 +11,7 @@ dependencies:
 id: olivero_views_block__header_news_navigation_block_1
 theme: olivero
 region: sidebar
-weight: 0
+weight: -10
 provider: null
 plugin: 'views_block:header_news_navigation-block_1'
 settings:
