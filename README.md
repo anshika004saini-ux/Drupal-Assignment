@@ -1,27 +1,18 @@
-# Drupal News Website – Assignment 2
+# Assignment 4 – Drupal Webform and Security
 
-A BBC-inspired news website built with **Drupal 11**, using Drupal site-building capabilities and contributed modules. The project demonstrates dynamic news listings, taxonomy-based categorisation, editorial workflows, responsive media, reusable content components, and newsletter subscriptions.
+A secure multi-step news tip submission system developed using Drupal 11 Webform, with conditional logic, private file uploads, computed elements, email notifications, submission management, and spam protection.
 
 ## 1. Project Overview
 
-The objective of this assignment was to build a news website using Drupal site-building features only.
+The objective of Assignment 4 was to implement a news tip submission workflow for the Drupal News Website.
 
-The website includes a structured homepage, category-based news pages, article detail pages, editorial moderation, media management, a Views-based carousel, RSS feed, search functionality, and a newsletter subscription form.
+The form allows website visitors to share news stories and supporting evidence with the editorial team.
 
-**Development approach:** No custom PHP, Twig, CSS, or JavaScript was written for the website.
+The implementation uses Drupal Webform and contributed security modules, along with Lando Mailpit for local email testing.
 
-## 2. Reference Website
+## 2. Technology Stack
 
-**Reference:** BBC News
-**URL:** https://www.bbc.com/news
-
-The BBC website was selected as the design reference because of its structured news presentation, category navigation, featured stories, and editorial layout.
-
-This project is an educational implementation inspired by the reference website and is not an exact reproduction.
-
-## 3. Technology Stack
-
-| Technology | Purpose |
+| Technology / Module | Purpose |
 |---|---|
 | Drupal 11 | Content management system |
 | PHP 8.4 | Application runtime |
@@ -29,358 +20,281 @@ This project is an educational implementation inspired by the reference website 
 | Lando | Local development environment |
 | Composer 2 | Dependency management |
 | Drush 13 | Drupal command-line administration |
-| Git and GitHub | Version control |
-| Views | Dynamic content listings |
-| Layout Builder | Homepage layout |
-| Webform | Newsletter subscription |
-| Paragraphs | Reusable article components |
-| Media Library | Media management |
-| Content Moderation | Editorial workflow |
+| Webform 6.3.2 | Form creation and submission management |
+| Webform UI | Webform administration |
+| Webform Image Select | Image-based selection elements |
+| Webform Submission Export/Import | Submission export and import |
+| Honeypot 2.2.2 | Automated spam protection |
+| CAPTCHA 2.0.12 | CAPTCHA integration |
+| reCAPTCHA 3.6 | Google reCAPTCHA integration |
+| Mailpit 1.29 | Local email testing |
 
-## 4. Implemented Features
+## 3. Implemented Features
 
-### 4.1 Homepage and Layout Builder
+### 3.1 Multi-step Webform
 
-The homepage was created using a Basic Page and configured with Drupal Layout Builder.
+A Webform named **Share Your Story** was created.
 
-Homepage sections include:
+The form contains three steps:
 
-- Top Stories
-- Latest News Carousel
-- Latest News
-- Most Read News
-- Featured News Videos
-- Category-based news sections
-- Footer navigation and information
+1. Story Details
+2. Evidence & Verification
+3. Contributor Details
 
-Reusable Views blocks are used to display dynamic content.
+Previous and Next navigation is configured, followed by the final Submit action.
 
-### 4.2 Content Type
+### 3.2 Form Elements
 
-A custom content type named **News Article** was created.
-
-The content type includes the following fields:
-
-| Field | Purpose |
-|---|---|
-| Article Body | Main article content |
-| Article Summary | Short article description |
-| Article Tags | Related taxonomy tags |
-| News Category | Article category |
-| Hero Image | Featured article media |
-| Reading Time | Estimated reading duration |
-| Article Components | Paragraph-based content components |
-
-At least 30 news articles were generated for testing and demonstration.
-
-### 4.3 Taxonomy
-
-Two vocabularies were created to organise news content.
-
-**News Categories**
-
-1. India
-2. World
-3. Business
-4. Technology
-5. Sports
-6. Entertainment
-
-**Tags**
-
-- Economy
-- Government
-- Policy
-- India
-
-Taxonomy references are used to categorise articles and support category-based Views.
-
-### 4.4 Drupal Views
-
-Views provides dynamic content listings throughout the website.
-
-Implemented Views include:
-
-| View | Purpose |
-|---|---|
-| Latest News | Displays recently published articles |
-| India News | Displays India category articles |
-| World News | Displays World category articles |
-| Business News | Displays Business category articles |
-| Technology News | Displays Technology category articles |
-| Sports News | Displays Sports category articles |
-| Entertainment News | Displays Entertainment category articles |
-| Most Read News | Displays popular articles using content statistics |
-| Latest News Carousel | Displays articles in a carousel format |
-| Featured News Video | Displays featured remote video media |
-| Header News Navigation | Provides category navigation |
-| Latest News RSS | Provides an RSS feed |
-
-The category Views include page and block displays. Homepage sections reuse Views blocks instead of manually hard-coding article listings.
-
-**RSS feed:** `/rss.xml`
-
-### 4.5 Menus and Blocks
-
-The website uses Drupal menus and block placement to organise navigation and page content.
-
-Implemented navigation includes:
-
-- Main navigation
-- Category navigation
-- Footer navigation
-- Account menu
-- Additional navigation links
-
-Custom blocks are used for footer branding, introduction, copyright information, and other website sections.
-
-### 4.6 Editorial Roles and Content Moderation
-
-Separate editorial roles were configured:
-
-- Author
-- Reviewer
-- Editor
-
-Drupal Content Moderation was configured with the following states:
-
-- Draft
-- In Review
-- Approved
-- Published
-- Archived
-
-The editorial workflow supports:
-
-1. Creating an article in Draft.
-2. Submitting an article for review.
-3. Reviewing and approving submitted content.
-4. Publishing approved articles.
-5. Returning articles for changes.
-6. Archiving and restoring published content.
-
-Role permissions and workflow transitions were tested using separate user accounts.
-
-### 4.7 Media Library and Responsive Images
-
-Drupal Media and Media Library are used to manage article images and remote video content.
-
-The following image styles were configured:
-
-| Image Style | Dimensions |
-|---|---|
-| News Thumbnail | 480 × 320 |
-| News Card | 800 × 533 |
-| News Hero | 1600 × 900 |
-| News Article | 1200 × 800 |
-
-A responsive image style named **News Responsive Image** was configured using Drupal breakpoint settings.
-
-The responsive image configuration selects suitable image styles according to the configured screen breakpoints.
-
-### 4.8 Content View Modes
-
-The following Content view modes were configured:
-
-| View Mode | Purpose |
-|---|---|
-| Teaser | Compact article presentation |
-| Card | Homepage and category news cards |
-| Hero | Featured lead stories |
-| Full | Complete individual article display |
-
-Additional view modes include Category Compact and Latest News.
-
-These view modes allow the same News Article content to be presented differently in different website sections.
-
-### 4.9 Paragraphs
-
-Paragraphs was installed to support reusable article components.
-
-The configured paragraph types include:
-
-- Text
-- Image
-- Quote
-- Related Article
-
-The News Article content type includes an Article Components field for referencing paragraph entities.
-
-### 4.10 Newsletter Subscription
-
-Drupal Webform was used to create a newsletter subscription form.
-
-The form contains:
-
-- Full Name
+The form collects:
+- Contributor Name
 - Email Address
-- Consent checkbox
+- Story Headline
+- News Category
+- Location
+- Evidence Type
+- Supporting Evidence
+- Additional contributor information
 
-A dedicated Newsletter page was created, and anonymous visitor access was configured and tested.
+Name and Email Address are required fields.
 
-### 4.11 Search
+### 3.3 Conditional Logic
 
-Drupal Search was configured to provide a news search page.
+Conditional logic was configured to display relevant form elements based on visitor selections.
 
-Visitors can search published news content using the website's search functionality.
+Evidence options include:
+- Eyewitness
+- Local Resident
+- Official Source
 
-### 4.12 Additional Modules
+### 3.4 Private File Upload
 
-Additional contributed modules were included to support website functionality.
+The form supports uploading supporting evidence.
 
-| Module | Purpose |
+Private file storage was configured outside the Drupal public webroot. The private file system path is configured through the local environment.
+
+### 3.5 Computed Elements and Validation
+
+A computed editorial summary was configured using Webform computed elements.
+
+The summary uses submitted information such as:
+- Story Headline
+- News Category
+- Location
+
+Required-field and input validation were configured.
+
+### 3.6 Email Notifications
+
+Two email handlers were configured:
+
+| Email Handler | Purpose |
 |---|---|
-| Pathauto | Automatic URL alias generation |
-| Token | Provides reusable dynamic tokens |
-| Webform | Newsletter subscription |
-| Paragraphs | Reusable article components |
-| Superfish | Enhanced menu navigation |
-| Statistics | Content view tracking |
-| Views Vanilla JavaScript Basic Carousel | Views-based carousel |
-| Views Argument Token | Additional Views argument handling |
-| Views Taxonomy Term Name with Depth | Taxonomy-based contextual filtering |
-| Redirect | URL redirect functionality |
-| Metatag | Metadata management |
+| Editorial Team Notification | Notifies the editorial team about a new submission |
+| Contributor Confirmation Email | Confirms submission to the contributor |
 
-## 5. Local Development Setup
+Dynamic Webform tokens are used to include submission information.
+
+Lando Mailpit was integrated to test outgoing emails locally. Both email handlers were tested.
+
+### 3.7 Submission Management and CSV Export
+
+The implementation includes:
+- Webform submission storage
+- Submission management through Drupal administration
+- Submission access permissions
+- CSV export functionality
+
+## 4. Spam Protection and Security
+
+### 4.1 Honeypot
+
+Honeypot was enabled to help prevent automated spam submissions.
+
+Configured protection includes:
+- Honeypot protection
+- Time-based submission restriction
+- Logging of blocked submissions
+
+The minimum submission time restriction was configured to 5 seconds.
+
+### 4.2 CAPTCHA and Google reCAPTCHA
+
+CAPTCHA and reCAPTCHA modules were enabled.
+
+Google reCAPTCHA v2 checkbox protection was configured for the submission form.
+
+### 4.3 Private File Protection
+
+Supporting evidence is stored through Drupal's private file system instead of public file storage.
+
+This helps prevent direct public access to uploaded evidence.
+
+## 5. Local Email Environment
+
+Lando Mailpit was added to the local development environment.
+
+Mailpit provides a local interface to inspect outgoing messages and was used to verify:
+- Editorial Team Notification
+- Contributor Confirmation Email
+
+Mailpit is intended for local development and testing.
+
+## 6. Configuration and Credential Management
+
+Drupal configuration is maintained in:
+
+```text
+config/sync/
+```
+
+Environment-specific information is kept outside exported configuration:
+- Local settings
+- reCAPTCHA site key
+- reCAPTCHA secret key
+- Private file storage configuration
+- Other local environment-specific settings
+
+Sensitive credentials are not committed to Git. Local settings and private storage are excluded from version control.
+
+## 7. Testing and Verification
+
+| Feature | Verification |
+|---|---|
+| Multi-step wizard | Step navigation tested |
+| Required fields | Required-field validation tested |
+| Conditional logic | Conditional behaviour tested |
+| File upload | Supporting evidence upload tested |
+| Private storage | Private file storage configured and verified |
+| Computed elements | Editorial summary configured |
+| Email notifications | Both handlers tested using Mailpit |
+| Submission management | Webform submissions reviewed |
+| CSV export | Submission export functionality configured |
+| Honeypot | Spam protection and time restriction tested |
+| CAPTCHA | CAPTCHA and reCAPTCHA configuration tested |
+| Configuration management | Configuration export and import commands verified |
+
+## 8. Local Development Setup
 
 ### Prerequisites
 
-Install the following tools:
-
 - Docker Desktop
-- WSL with Ubuntu or a compatible terminal
+- WSL with Ubuntu or compatible terminal
 - Git
 - Lando
 
-### 5.1 Clone the Assignment 2 Branch
+### Clone the Assignment 4 branch
 
 ```bash
-git clone -b feature/drupal-assignment-2-news-website https://github.com/anshika004saini-ux/Drupal-Assignment.git
-
+git clone -b feature/drupal-assignment-4 https://github.com/anshika004saini-ux/Drupal-Assignment.git
 cd Drupal-Assignment
 ```
 
-### 5.2 Start the Lando Environment
+### Start Lando
 
 ```bash
 lando start
 ```
 
-### 5.3 Install Composer Dependencies
+### Install dependencies
 
 ```bash
 lando composer install
 ```
 
-### 5.4 Verify Drupal
+### Verify Drupal
 
 ```bash
 lando drush status
 ```
 
-Ensure Drupal can bootstrap and connect to the database.
+### Configure the local environment
 
-### 5.5 Configuration Sync Directory
+Before using the form in a fresh local environment:
+- Configure the Drupal private file system path.
+- Configure local settings.
+- Add valid Google reCAPTCHA site and secret keys.
+- Ensure the local Mailpit service is available.
 
-The Drupal configuration sync directory is:
+Sensitive keys must be supplied locally and must not be committed to Git.
 
-```text
-config/sync/
+### Import Drupal configuration
+
+For an existing Drupal installation:
+
+```bash
+lando drush cim -y
+lando drush cr
 ```
 
-The local Drupal settings configuration must contain:
-
-```php
-$settings['config_sync_directory'] = '../config/sync';
-```
-
-Local settings files are environment-specific and are not committed to Git.
-
-### 5.6 Install Drupal with Existing Configuration
-
-For a fresh database, install Drupal using the committed configuration:
+For a fresh database, prepare the required local environment settings first:
 
 ```bash
 lando drush site:install --existing-config -y
 ```
 
-Then rebuild the cache:
+## 9. Configuration Management
 
-```bash
-lando drush cr
-```
-
-## 6. Configuration Management
-
-Drupal configuration is exported and version-controlled in:
-
-```text
-config/sync/
-```
-
-**Export configuration:**
+Export configuration:
 
 ```bash
 lando drush cex -y
 ```
 
-**Import configuration:**
+Import configuration:
 
 ```bash
 lando drush cim -y
 ```
 
-**Rebuild cache:**
+Rebuild cache:
 
 ```bash
 lando drush cr
 ```
 
-Configuration export and version control help maintain consistent Drupal site configuration across environments.
+Drupal configuration is version-controlled in `config/sync/`.
 
-## 7. Git Workflow
+## 10. Git Workflow and Pull Request
 
-Assignment 2 was developed on a dedicated feature branch:
-
-```text
-feature/drupal-assignment-2-news-website
-```
-
-Assignment 1 remains on its separate branch:
+Assignment 4 was developed on a dedicated feature branch:
 
 ```text
-feature/drupal-assignment-1
+feature/drupal-assignment-4
 ```
 
-**GitHub Repository:**
+After implementation and verification, Assignment 4 was submitted through a pull request and merged into the combined project branch.
 
+**Assignment 4 Pull Request #3:**  
+https://github.com/anshika004saini-ux/Drupal-Assignment/pull/3
+
+**Assignment 4 Feature Branch:**  
+https://github.com/anshika004saini-ux/Drupal-Assignment/tree/feature/drupal-assignment-4
+
+**Combined Project Branch:**  
+`feature/drupal-assignment-2-news-website`
+
+**GitHub Repository:**  
 https://github.com/anshika004saini-ux/Drupal-Assignment
 
-**Assignment 2 Branch:**
+## 11. AI Usage
 
-https://github.com/anshika004saini-ux/Drupal-Assignment/tree/feature/drupal-assignment-2-news-website
+AI was used as a learning assistant following the AI-0 Tutor approach.
 
-## 8. AI Usage
+Assistance included:
+- Understanding Drupal Webform configuration.
+- Learning multi-step form behaviour and conditional logic.
+- Understanding computed elements and Webform tokens.
+- Troubleshooting email handlers and Mailpit.
+- Understanding private file storage.
+- Learning Honeypot, CAPTCHA, and reCAPTCHA configuration.
+- Troubleshooting Composer dependencies and Drupal configuration.
 
-AI was used as a learning assistant following the **AI-0 Tutor** approach.
+Implementation and configuration were performed through Drupal's administrative interface and project configuration.
 
-AI assistance included:
+## 12. Project Outcome
 
-- Understanding Drupal site-building concepts.
-- Comparing Paragraphs and Layout Builder.
-- Understanding Views, blocks, menus, and taxonomy.
-- Learning about Drupal Media and responsive images.
-- Understanding roles, permissions, and Content Moderation.
-- Troubleshooting configuration and environment issues.
-- Understanding Composer and Drush commands.
+Assignment 4 demonstrates how Drupal Webform can be used to build a structured news tip submission workflow.
 
-All site configuration and implementation were performed through Drupal's administrative interface. No custom PHP, Twig, CSS, or JavaScript was written for the website.
+The implementation combines multi-step forms, conditional elements, private file uploads, computed summaries, email notifications, submission management, CSV export, and spam protection.
 
-## 9. Project Outcome
-
-The completed project demonstrates how Drupal 11 site-building capabilities can be used to develop a structured news publishing platform.
-
-It brings together dynamic Views, taxonomy-based categorisation, reusable content components, responsive media, editorial moderation, search, and newsletter subscriptions in a single Drupal website.
-
-The project also demonstrates configuration management and Git-based version control through a dedicated Assignment 2 branch.
+It also demonstrates local email testing, environment-specific credential management, and secure configuration practices within a Drupal 11 project.
