@@ -1,386 +1,412 @@
-# Drupal News Website – Assignment 2
+# Drupal News Website – Assignments 1, 2, 3 & 4
 
-A BBC-inspired news website built with **Drupal 11**, using Drupal site-building capabilities and contributed modules. The project demonstrates dynamic news listings, taxonomy-based categorisation, editorial workflows, responsive media, reusable content components, and newsletter subscriptions.
+A Drupal-based news website developed as part of the Drupal training assignments. The project covers Drupal installation, environment setup, content management, advanced Views, Webform implementation, and security configuration.
 
-## 1. Project Overview
+## Table of Contents
 
-The objective of this assignment was to build a news website using Drupal site-building features only.
+1. [Project Overview](#project-overview)
+2. [Assignment 1 – Drupal 11 Setup and Configuration](#assignment-1--drupal-11-setup-and-configuration)
+3. [Assignment 2 – Drupal News Website](#assignment-2--drupal-news-website)
+4. [Assignment 3 – Advanced Drupal Views](#assignment-3--advanced-drupal-views)
+5. [Assignment 4 – Webform and Security](#assignment-4--webform-and-security)
+6. [Security and Configuration Management](#security-and-configuration-management)
+7. [Technology Stack](#technology-stack)
+8. [Local Development Setup](#local-development-setup)
+9. [Git Workflow](#git-workflow)
+10. [AI Usage](#ai-usage)
+11. [Project Outcome](#project-outcome)
 
-The website includes a structured homepage, category-based news pages, article detail pages, editorial moderation, media management, a Views-based carousel, RSS feed, search functionality, and a newsletter subscription form.
+---
 
-**Development approach:** No custom PHP, Twig, CSS, or JavaScript was written for the website.
+## Project Overview
 
-## 2. Reference Website
+This project demonstrates progressive learning and implementation of Drupal through four assignments:
 
-**Reference:** BBC News
-**URL:** https://www.bbc.com/news
+- **Assignment 1:** Drupal 11 installation, local environment setup, Git, Composer, Drush, and coding standards.
+- **Assignment 2:** Development of a BBC News-inspired website using Drupal site-building features.
+- **Assignment 3:** Advanced Drupal Views configuration, including filters, relationships, aggregation, AJAX, and REST export.
+- **Assignment 4:** Multi-step Webform implementation, email handlers, private file uploads, submission management, and spam protection.
 
-The BBC website was selected as the design reference because of its structured news presentation, category navigation, featured stories, and editorial layout.
+The project primarily uses Drupal's site-building and configuration capabilities.
 
-This project is an educational implementation inspired by the reference website and is not an exact reproduction.
+---
 
-## 3. Technology Stack
+## Assignment 1 – Drupal 11 Setup and Configuration
 
-| Technology | Purpose |
+**Status: Completed**
+
+### Scope and Requirements
+
+| Scope / Requirements | Implementation |
 |---|---|
-| Drupal 11 | Content management system |
-| PHP 8.4 | Application runtime |
-| MySQL 8.0 | Database |
-| Lando | Local development environment |
-| Composer 2 | Dependency management |
-| Drush 13 | Drupal command-line administration |
-| Git and GitHub | Version control |
-| Views | Dynamic content listings |
-| Layout Builder | Homepage layout |
-| Webform | Newsletter subscription |
-| Paragraphs | Reusable article components |
-| Media Library | Media management |
-| Content Moderation | Editorial workflow |
+| Install Drupal 11 using `composer create-project drupal/recommended-project` on Lando with the Drupal 11 recipe. | Drupal 11 installed and configured using Lando. |
+| Initialise a Git repository with a Drupal-appropriate `.gitignore`, work on a feature branch, and raise a Pull Request. | Git repository initialised, feature branch created, and Pull Request #1 raised. |
+| Add contributed modules through Composer, such as Admin Toolbar and Pathauto, and enable them using Drush. | Contributed modules installed and enabled. |
+| Practise Drush commands: `cr`, `uli`, `cex`, `cim`, `cget`, `cset`, `watchdog:show`, and `updb`. | Drush commands practised for cache management, user login, configuration, watchdog logs, and database updates. |
+| Configure PHPCS with Drupal and DrupalPractice coding standards and run it on a sample module. | PHPCS configured and used with the custom Hello World module. |
+| Record three AI prompts used to understand Drupal concepts and document verification on Drupal.org. | AI learning and verification activities followed as part of the assignment. |
 
-## 4. Implemented Features
+### Acceptance Criteria
 
-### 4.1 Homepage and Layout Builder
+- Fresh project clone and environment setup using Lando.
+- Composer dependencies installed successfully.
+- Configuration exported to `config/sync` and committed.
+- README documents the setup process.
+- PHPCS configured with Drupal and DrupalPractice standards and run on the sample module.
+- AI prompts and verification details recorded in the training tracker.
 
-The homepage was created using a Basic Page and configured with Drupal Layout Builder.
+### Topics Covered
+
+Drupal Introduction, Local Environment Setup, Git, Composer, Drush, and Coding Standards.
+
+### AI Guidance
+
+**AI Level: AI-0 Tutor**
+
+AI was used to understand Drupal concepts, commands, and errors. Setup scripts were not generated using AI. Commands and implementation details were verified during the assignment.
+
+### Environment
+
+- Drupal 11.4.13
+- PHP 8.4.27
+- Lando 3.26.9
+- MySQL 8.0
+- Drush 13.8.1
+- Olivero – Default frontend theme
+- Claro – Administration theme
+
+---
+
+## Assignment 2 – Drupal News Website
+
+**Status: Completed**
+
+Developed a BBC News-inspired website using Drupal content types, taxonomy, Paragraphs, Layout Builder, Views, and other site-building features.
+
+### Content Architecture
+
+**Content Type: News Article**
+
+Configured fields:
+
+- Article Body
+- Article Summary
+- Article Tags
+- News Category
+- Hero Image
+- Reading Time
+- Article Components
+
+Created 30+ news articles for website content and testing.
+
+**Taxonomy Categories**
+
+- India
+- World
+- Business
+- Technology
+- Sports
+- Entertainment
+
+Additional tags were configured to organise and classify news articles.
+
+**Paragraph Types**
+
+- Text
+- Image
+- Quote
+- Related News
+
+### Homepage and Layout
+
+Configured the homepage using Drupal Layout Builder and blocks.
 
 Homepage sections include:
 
 - Top Stories
 - Latest News Carousel
 - Latest News
-- Most Read News
+- Most Read
 - Featured News Videos
 - Category-based news sections
-- Footer navigation and information
 
-Reusable Views blocks are used to display dynamic content.
+### Views and Display Configuration
 
-### 4.2 Content Type
+Configured Views for:
 
-A custom content type named **News Article** was created.
+- Latest News
+- Category-wise news listings
+- Most Read articles
+- Latest News Carousel
+- Featured News Videos
+- Related News
+- RSS Feed
 
-The content type includes the following fields:
+### Content Management
 
-| Field | Purpose |
+Configured the following Drupal features:
+
+- Content Moderation workflow: Draft, In Review, Approved, Published, and Archived.
+- Roles and permissions: Author, Reviewer, Editor, and Content Editor.
+- View modes: Teaser, Card, Hero, Full, Category Compact, and Latest News.
+- Responsive image styles and image formatting.
+- Navigation menus and footer blocks.
+- Search functionality and newsletter subscription.
+- Pathauto and Metatag configuration.
+- Superfish navigation.
+
+---
+
+## Assignment 3 – Advanced Drupal Views
+
+**Status: Completed**
+
+Implemented advanced Drupal Views functionality to organise, filter, display, and expose news content.
+
+### Scope and Implementation
+
+- Configured Page, Block, Attachment, and Feed displays.
+- Implemented exposed filters and grouped filter options.
+- Configured contextual filters with default values.
+- Implemented sorting and pagination.
+- Enabled AJAX for dynamic filtering.
+- Configured aggregation to display published article counts by category.
+- Used SQL query preview to inspect View queries.
+- Configured REST export to expose news content through an API.
+
+### Important Views and Endpoints
+
+| Feature | Path / Configuration |
 |---|---|
-| Article Body | Main article content |
-| Article Summary | Short article description |
-| Article Tags | Related taxonomy tags |
-| News Category | Article category |
-| Hero Image | Featured article media |
-| Reading Time | Estimated reading duration |
-| Article Components | Paragraph-based content components |
+| Latest News | `/latest-news` |
+| RSS Feed | `/rss.xml` |
+| News REST API | `/api/news` |
+| Category Article Statistics | Published article count by category |
+| Most Read | Grouped news listings |
+| Top Headlines | Attachment display |
+| Related News | Contextual filtering |
 
-At least 30 news articles were generated for testing and demonstration.
+### Topics Covered
 
-### 4.3 Taxonomy
+Advanced Views configuration, relationships, aggregation, exposed filters, contextual filters, AJAX, pagination, sorting, REST export, and SQL query analysis.
 
-Two vocabularies were created to organise news content.
+---
 
-**News Categories**
+## Assignment 4 – Webform and Security
 
-1. India
-2. World
-3. Business
-4. Technology
-5. Sports
-6. Entertainment
+**Status: Completed**
 
-**Tags**
+Implemented a multi-step Webform to allow contributors to submit news tips and supporting evidence.
 
-- Economy
-- Government
-- Policy
-- India
+### Webform: Share Your Story
 
-Taxonomy references are used to categorise articles and support category-based Views.
+Configured a three-step wizard:
 
-### 4.4 Drupal Views
+1. Story Details
+2. Evidence & Verification
+3. Contributor Details
 
-Views provides dynamic content listings throughout the website.
+### Form Features
 
-Implemented Views include:
+- Required contributor name and email fields.
+- Story headline, category, and location fields.
+- Evidence source options: Eyewitness, Local Resident, and Official Source.
+- Conditional form elements based on contributor selections.
+- Private file upload for supporting evidence.
+- Computed Editorial Summary using Webform computed elements.
+- Form validation and multi-step navigation.
+- Previous, Next, and Submit page controls.
 
-| View | Purpose |
+### Email Handlers
+
+Configured two email handlers:
+
+**1. Editorial Team Notification**
+- Sends submitted news tip details to the editorial team.
+
+**2. Contributor Confirmation Email**
+- Sends a confirmation email to the contributor.
+
+Both email handlers were tested locally using Lando Mailpit.
+
+### Submission Management
+
+- Configured Webform submission storage.
+- Reviewed submitted form entries.
+- Configured submission access permissions.
+- Tested CSV submission export.
+
+### Spam Protection and Security
+
+Configured:
+
+- Honeypot protection.
+- Time restriction to prevent automated submissions.
+- CAPTCHA module.
+- Google reCAPTCHA v2 checkbox.
+- Private file storage outside the public webroot.
+
+---
+
+## Security and Configuration Management
+
+Security and environment-specific configuration were handled carefully throughout the project.
+
+- Drupal configuration is maintained in `config/sync`.
+- Local environment settings are excluded from Git.
+- Private files and database backups are excluded from version control.
+- Mailpit is used for local email testing.
+- reCAPTCHA keys are maintained in local settings and are not committed to the repository.
+- Composer security audit was executed and reported no security vulnerability advisories at the time of verification.
+- Drush database update status was checked, and no pending database updates were reported at the time of verification.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
 |---|---|
-| Latest News | Displays recently published articles |
-| India News | Displays India category articles |
-| World News | Displays World category articles |
-| Business News | Displays Business category articles |
-| Technology News | Displays Technology category articles |
-| Sports News | Displays Sports category articles |
-| Entertainment News | Displays Entertainment category articles |
-| Most Read News | Displays popular articles using content statistics |
-| Latest News Carousel | Displays articles in a carousel format |
-| Featured News Video | Displays featured remote video media |
-| Header News Navigation | Provides category navigation |
-| Latest News RSS | Provides an RSS feed |
+| Drupal 11 | Content management system |
+| PHP 8.4 | Backend runtime |
+| MySQL 8.0 | Database |
+| Lando | Local development environment |
+| Composer | Dependency management |
+| Drush | Drupal command-line management |
+| Drupal Views | Content listings and filtering |
+| Webform | Multi-step forms and submissions |
+| Paragraphs | Reusable content components |
+| Layout Builder | Page layout configuration |
+| Content Moderation | Editorial workflow |
+| Honeypot | Spam protection |
+| CAPTCHA / reCAPTCHA | Form security |
+| Mailpit | Local email testing |
+| Git and GitHub | Version control and collaboration |
 
-The category Views include page and block displays. Homepage sections reuse Views blocks instead of manually hard-coding article listings.
+---
 
-**RSS feed:** `/rss.xml`
-
-### 4.5 Menus and Blocks
-
-The website uses Drupal menus and block placement to organise navigation and page content.
-
-Implemented navigation includes:
-
-- Main navigation
-- Category navigation
-- Footer navigation
-- Account menu
-- Additional navigation links
-
-Custom blocks are used for footer branding, introduction, copyright information, and other website sections.
-
-### 4.6 Editorial Roles and Content Moderation
-
-Separate editorial roles were configured:
-
-- Author
-- Reviewer
-- Editor
-
-Drupal Content Moderation was configured with the following states:
-
-- Draft
-- In Review
-- Approved
-- Published
-- Archived
-
-The editorial workflow supports:
-
-1. Creating an article in Draft.
-2. Submitting an article for review.
-3. Reviewing and approving submitted content.
-4. Publishing approved articles.
-5. Returning articles for changes.
-6. Archiving and restoring published content.
-
-Role permissions and workflow transitions were tested using separate user accounts.
-
-### 4.7 Media Library and Responsive Images
-
-Drupal Media and Media Library are used to manage article images and remote video content.
-
-The following image styles were configured:
-
-| Image Style | Dimensions |
-|---|---|
-| News Thumbnail | 480 × 320 |
-| News Card | 800 × 533 |
-| News Hero | 1600 × 900 |
-| News Article | 1200 × 800 |
-
-A responsive image style named **News Responsive Image** was configured using Drupal breakpoint settings.
-
-The responsive image configuration selects suitable image styles according to the configured screen breakpoints.
-
-### 4.8 Content View Modes
-
-The following Content view modes were configured:
-
-| View Mode | Purpose |
-|---|---|
-| Teaser | Compact article presentation |
-| Card | Homepage and category news cards |
-| Hero | Featured lead stories |
-| Full | Complete individual article display |
-
-Additional view modes include Category Compact and Latest News.
-
-These view modes allow the same News Article content to be presented differently in different website sections.
-
-### 4.9 Paragraphs
-
-Paragraphs was installed to support reusable article components.
-
-The configured paragraph types include:
-
-- Text
-- Image
-- Quote
-- Related Article
-
-The News Article content type includes an Article Components field for referencing paragraph entities.
-
-### 4.10 Newsletter Subscription
-
-Drupal Webform was used to create a newsletter subscription form.
-
-The form contains:
-
-- Full Name
-- Email Address
-- Consent checkbox
-
-A dedicated Newsletter page was created, and anonymous visitor access was configured and tested.
-
-### 4.11 Search
-
-Drupal Search was configured to provide a news search page.
-
-Visitors can search published news content using the website's search functionality.
-
-### 4.12 Additional Modules
-
-Additional contributed modules were included to support website functionality.
-
-| Module | Purpose |
-|---|---|
-| Pathauto | Automatic URL alias generation |
-| Token | Provides reusable dynamic tokens |
-| Webform | Newsletter subscription |
-| Paragraphs | Reusable article components |
-| Superfish | Enhanced menu navigation |
-| Statistics | Content view tracking |
-| Views Vanilla JavaScript Basic Carousel | Views-based carousel |
-| Views Argument Token | Additional Views argument handling |
-| Views Taxonomy Term Name with Depth | Taxonomy-based contextual filtering |
-| Redirect | URL redirect functionality |
-| Metatag | Metadata management |
-
-## 5. Local Development Setup
+## Local Development Setup
 
 ### Prerequisites
 
-Install the following tools:
-
 - Docker Desktop
-- WSL with Ubuntu or a compatible terminal
+- WSL Ubuntu or a compatible terminal
 - Git
 - Lando
 
-### 5.1 Clone the Assignment 2 Branch
+### 1. Clone the Repository
 
 ```bash
 git clone -b feature/drupal-assignment-2-news-website https://github.com/anshika004saini-ux/Drupal-Assignment.git
+```
 
+### 2. Navigate to the Project Directory
+
+```bash
 cd Drupal-Assignment
 ```
 
-### 5.2 Start the Lando Environment
+### 3. Start the Lando Environment
 
 ```bash
 lando start
 ```
 
-### 5.3 Install Composer Dependencies
+### 4. Install Composer Dependencies
 
 ```bash
 lando composer install
 ```
 
-### 5.4 Verify Drupal
+### 5. Install Drupal or Import Configuration
 
-```bash
-lando drush status
-```
-
-Ensure Drupal can bootstrap and connect to the database.
-
-### 5.5 Configuration Sync Directory
-
-The Drupal configuration sync directory is:
-
-```text
-config/sync/
-```
-
-The local Drupal settings configuration must contain:
-
-```php
-$settings['config_sync_directory'] = '../config/sync';
-```
-
-Local settings files are environment-specific and are not committed to Git.
-
-### 5.6 Install Drupal with Existing Configuration
-
-For a fresh database, install Drupal using the committed configuration:
+For a fresh installation with the committed configuration:
 
 ```bash
 lando drush site:install --existing-config -y
 ```
 
-Then rebuild the cache:
-
-```bash
-lando drush cr
-```
-
-## 6. Configuration Management
-
-Drupal configuration is exported and version-controlled in:
-
-```text
-config/sync/
-```
-
-**Export configuration:**
-
-```bash
-lando drush cex -y
-```
-
-**Import configuration:**
+For an existing Drupal installation, import the configuration:
 
 ```bash
 lando drush cim -y
 ```
 
-**Rebuild cache:**
+### 6. Clear Drupal Cache
 
 ```bash
 lando drush cr
 ```
 
-Configuration export and version control help maintain consistent Drupal site configuration across environments.
+### 7. Verify the Drupal Environment
 
-## 7. Git Workflow
-
-Assignment 2 was developed on a dedicated feature branch:
-
-```text
-feature/drupal-assignment-2-news-website
+```bash
+lando drush status
 ```
 
-Assignment 1 remains on its separate branch:
+### Local Website URL
 
-```text
-feature/drupal-assignment-1
-```
+https://drupal-news.lndo.site/
 
-**GitHub Repository:**
+**Important:** Local environment-specific settings, private file storage, database configuration, and reCAPTCHA credentials may require separate local setup. Private credentials must not be committed to the repository.
 
-https://github.com/anshika004saini-ux/Drupal-Assignment
+---
 
-**Assignment 2 Branch:**
+## Git Workflow
 
-https://github.com/anshika004saini-ux/Drupal-Assignment/tree/feature/drupal-assignment-2-news-website
+The assignments were developed using separate feature branches and Pull Requests.
 
-## 8. AI Usage
+### Assignment 1
 
-AI was used as a learning assistant following the **AI-0 Tutor** approach.
+- Branch: `feature/drupal-assignment-1`
+- [View Assignment 1 Pull Request #1](https://github.com/anshika004saini-ux/Drupal-Assignment/pull/1)
 
-AI assistance included:
+### Assignments 2 and 3
 
-- Understanding Drupal site-building concepts.
-- Comparing Paragraphs and Layout Builder.
-- Understanding Views, blocks, menus, and taxonomy.
-- Learning about Drupal Media and responsive images.
-- Understanding roles, permissions, and Content Moderation.
-- Troubleshooting configuration and environment issues.
-- Understanding Composer and Drush commands.
+- Branch: `feature/drupal-assignment-2-news-website`
+- [View Assignment 2 and 3 – Combined Project Branch](https://github.com/anshika004saini-ux/Drupal-Assignment/tree/feature/drupal-assignment-2-news-website)
 
-All site configuration and implementation were performed through Drupal's administrative interface. No custom PHP, Twig, CSS, or JavaScript was written for the website.
+### Assignment 4
 
-## 9. Project Outcome
+- Branch: `feature/drupal-assignment-4`
+- [View Assignment 4 Pull Request #3](https://github.com/anshika004saini-ux/Drupal-Assignment/pull/3)
+- Assignment 4 changes were merged into the combined project branch.
 
-The completed project demonstrates how Drupal 11 site-building capabilities can be used to develop a structured news publishing platform.
+### GitHub Repository
 
-It brings together dynamic Views, taxonomy-based categorisation, reusable content components, responsive media, editorial moderation, search, and newsletter subscriptions in a single Drupal website.
+[Drupal-Assignment](https://github.com/anshika004saini-ux/Drupal-Assignment)
 
-The project also demonstrates configuration management and Git-based version control through a dedicated Assignment 2 branch.
+---
+
+## AI Usage
+
+The project followed the AI-0 Tutor approach wherever specified by the assignment guidelines.
+
+AI assistance was used to:
+
+- Understand Drupal concepts and site-building workflows.
+- Understand Composer and Drush commands.
+- Troubleshoot configuration and environment-related errors.
+- Understand Drupal Views, contextual filters, relationships, and aggregation.
+- Understand Webform wizard configuration, conditional logic, validation, and email handlers.
+- Understand security configurations and local testing.
+
+Implementation decisions and configuration were checked and tested in the Drupal environment.
+
+No custom PHP, Twig template, CSS, or JavaScript files were developed for the site-building assignments. Drupal configuration and contributed modules were used to implement the required functionality.
+
+---
+
+## Project Outcome
+
+Successfully completed four progressive Drupal assignments covering:
+
+- Drupal 11 installation and environment configuration.
+- Git, Composer, Drush, and coding standards.
+- News website content architecture and site building.
+- Advanced Drupal Views and REST API configuration.
+- Multi-step Webform implementation.
+- Email notifications and submission management.
+- Private file storage and spam protection.
+- Configuration management and security practices.
+
+The project demonstrates practical experience with Drupal development, site building, configuration management, and local development workflows.
