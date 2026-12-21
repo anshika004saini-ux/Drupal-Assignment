@@ -1,0 +1,21 @@
+uuid: dc747cd5-f28d-4c10-ad12-ff2ed14860e5
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 1noCXlegCr5HFehQRF1ViXy1jhU1jZ_sNN99a8Sj5jo
+id: front
+label: 'Front page'
+tags:
+  abstract: 'Latest news and updates from India and around the world.'
+  canonical_url: '[current-page:url]'
+  description: 'Get the latest news, breaking stories and updates from India and around the world.'
+  og_description: 'Get the latest news, breaking stories and updates from India and around the world.'
+  og_site_name: '[site:name]'
+  og_title: 'Latest News and Breaking News \| [site:name]'
+  og_type: website
+  shortlink: '[site:url]'
+  title: 'Latest News and Breaking News \| [site:name]'
+  twitter_cards_description: 'Get the latest news, breaking stories and updates from India and around the world.'
+  twitter_cards_title: 'Latest News and Breaking News | [site:name]'
+  twitter_cards_type: summary_large_image

@@ -1,0 +1,10 @@
+uuid: b016afa2-3346-4955-95ca-1c92f8f1d9c4
+langcode: en
+status: true
+dependencies: {  }
+id: quote
+label: Quote
+icon_uuid: null
+icon_default: null
+description: 'Display an important quotation within an article.'
+behavior_plugins: {  }

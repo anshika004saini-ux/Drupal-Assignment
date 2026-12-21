@@ -1,0 +1,12 @@
+uuid: 6da5417a-8cfd-4aa1-a35f-e831c1abe81a
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: content
+label: 'News Search'
+path: news
+weight: 0
+plugin: node_search
+configuration: {  }

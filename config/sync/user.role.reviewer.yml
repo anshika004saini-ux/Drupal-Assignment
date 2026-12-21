@@ -1,0 +1,24 @@
+uuid: 391d46a9-cb4d-47f2-b165-706ac266b19f
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.restricted_html
+    - node.type.news_article
+    - workflows.workflow.editorial
+  module:
+    - content_moderation
+    - filter
+    - node
+id: reviewer
+label: Reviewer
+weight: 5
+is_admin: false
+permissions:
+  - 'access content overview'
+  - 'edit any news_article content'
+  - 'use editorial transition approve_article'
+  - 'use editorial transition request_changes'
+  - 'use text format restricted_html'
+  - 'view any unpublished content'
+  - 'view latest version'

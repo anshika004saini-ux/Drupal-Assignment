@@ -1,4 +1,4 @@
-uuid: 2439c3b5-da83-4526-971c-677265135f05
+uuid: f693289c-9012-4b56-860a-01b3ba122a20
 langcode: en
 status: true
 dependencies:
@@ -11,7 +11,7 @@ _core:
 id: olivero_site_branding
 theme: olivero
 region: header
-weight: 0
+weight: -9
 provider: null
 plugin: system_branding_block
 settings:
@@ -20,6 +20,6 @@ settings:
   label_display: '0'
   provider: system
   use_site_logo: true
-  use_site_name: true
-  use_site_slogan: true
+  use_site_name: false
+  use_site_slogan: false
 visibility: {  }

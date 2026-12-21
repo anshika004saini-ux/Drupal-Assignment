@@ -1,0 +1,23 @@
+uuid: 46fe2ba1-812b-418c-a4fa-47442d41d81c
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:57b1e6bd-ab21-458a-b30e-873f3c0ff5e1'
+  module:
+    - block_content
+  theme:
+    - olivero
+id: olivero_footerintroduction
+theme: olivero
+region: footer_top
+weight: 0
+provider: null
+plugin: 'block_content:57b1e6bd-ab21-458a-b30e-873f3c0ff5e1'
+settings:
+  id: 'block_content:57b1e6bd-ab21-458a-b30e-873f3c0ff5e1'
+  label: 'Footer Introduction'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

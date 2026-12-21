@@ -1,0 +1,15 @@
+uuid: 239c6739-a66f-4059-af53-9676ac8e0f01
+langcode: en
+status: true
+dependencies: {  }
+name: new_card
+label: 'New Card'
+effects:
+  2027d13e-cff2-4b8b-b869-ccb1e193f554:
+    uuid: 2027d13e-cff2-4b8b-b869-ccb1e193f554
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 800
+      height: 533
+      anchor: center-center

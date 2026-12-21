@@ -1,0 +1,29 @@
+uuid: 8ead8982-298b-4116-a192-5cc46f209f5a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hero_image
+    - media.type.image
+    - node.type.news_article
+id: node.news_article.field_hero_image
+field_name: field_hero_image
+entity_type: node
+bundle: news_article
+label: 'Hero Image'
+description: 'Select the main image for this news article.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

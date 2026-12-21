@@ -1,0 +1,10 @@
+uuid: 5ad358ef-0ae6-436c-a2e8-f6cc1d2de6e9
+langcode: en
+status: true
+dependencies: {  }
+id: related_news
+label: 'Related News'
+icon_uuid: null
+icon_default: null
+description: 'Display links to other news articles within an article'
+behavior_plugins: {  }

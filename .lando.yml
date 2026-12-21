@@ -1,4 +1,4 @@
-name: drupal-assignment
+name: drupal-news
 recipe: drupal11
 config:
   php: "8.4"
@@ -7,3 +7,14 @@ config:
   composer_version: 2-latest
   drush: ^13
   webroot: web
+
+
+services:
+  mailpit:
+    type: mailpit:1.29
+    mailFrom:
+      - appserver
+
+proxy:
+  mailpit:
+    - drupal-news.lndo.site/mailpit

@@ -1,152 +1,259 @@
-# Drupal 11 Assignment 1
+# Drupal News Website – Assignments 2 & 3
+
+A BBC News-inspired website developed using Drupal 11 as part of the Drupal training assignments. The project demonstrates Drupal content architecture, site building, editorial workflows, advanced Views configuration, content filtering, aggregation, AJAX, and REST API integration.
+
+## Table of Contents
+
+1. [Project Overview](#project-overview)
+2. [Assignment 2 – Drupal News Website](#assignment-2--drupal-news-website)
+3. [Assignment 3 – Advanced Drupal Views](#assignment-3--advanced-drupal-views)
+4. [Technology Stack](#technology-stack)
+5. [Local Development Setup](#local-development-setup)
+6. [Configuration Management](#configuration-management)
+7. [Git Workflow](#git-workflow)
+8. [AI Usage](#ai-usage)
+9. [Project Outcome](#project-outcome)
+
+---
 
 ## Project Overview
 
-This project demonstrates the setup and configuration of a Drupal 11 application using Lando, Composer, Drush, and Git. It includes contributed modules, configuration management, a custom Drupal module, and PHP coding-standard validation using PHPCS.
+This project focuses on developing a news website using Drupal 11 site-building and configuration capabilities.
+
+The implementation is divided into two assignments:
+
+- **Assignment 2:** Development of a BBC News-inspired website using content types, taxonomy, Paragraphs, Layout Builder, Views, menus, blocks, and editorial workflows.
+- **Assignment 3:** Advanced Drupal Views configuration, including exposed filters, contextual filters, relationships, aggregation, AJAX, pagination, sorting, and REST export.
+
+The website provides structured news content, category-based listings, editorial management, and different ways to display and access news articles.
+
+---
+
+## Assignment 2 – Drupal News Website
+
+**Status: Completed**
+
+Developed a BBC News-inspired website using Drupal content types, taxonomy, Paragraphs, Layout Builder, Views, and contributed modules.
+
+### 2.1 Content Architecture
+
+**Content Type: News Article**
+
+Configured the following fields:
+
+- Article Body
+- Article Summary
+- Article Tags
+- News Category
+- Hero Image
+- Reading Time
+- Article Components
+
+Created more than 30 news articles for website content and testing.
+
+**Taxonomy Categories**
+
+Configured the following news categories:
+
+- India
+- World
+- Business
+- Technology
+- Sports
+- Entertainment
+
+Additional taxonomy tags were configured to organise and classify news articles.
+
+**Paragraph Types**
+
+Created reusable Paragraph types:
+
+- Text
+- Image
+- Quote
+- Related News
+
+### 2.2 Homepage and Layout
+
+Configured the homepage using Drupal Layout Builder and blocks.
+
+Homepage sections include:
+
+- Top Stories
+- Latest News Carousel
+- Latest News
+- Most Read
+- Featured News Videos
+- Category-based news sections
+
+### 2.3 Views and Display Configuration
+
+Configured Drupal Views to display and organise news content:
+
+- Latest News
+- Category-wise news listings
+- Most Read articles
+- Latest News Carousel
+- Featured News Videos
+- Related News
+- RSS Feed
+
+### 2.4 Content Management and Editorial Workflow
+
+Configured Drupal content management features:
+
+- Content Moderation workflow: Draft, In Review, Approved, Published, and Archived.
+- Roles and permissions: Author, Reviewer, Editor, and Content Editor.
+- View modes: Teaser, Card, Hero, Full Content, Category Compact, and Latest News.
+- Responsive image styles and image formatting.
+- Navigation menus and footer blocks.
+- Search functionality and newsletter subscription.
+- Pathauto and Metatag configuration.
+- Superfish navigation.
+
+---
+
+## Assignment 3 – Advanced Drupal Views
+
+**Status: Completed**
+
+Implemented advanced Drupal Views functionality to organise, filter, display, and expose news content.
+
+### 3.1 Scope and Implementation
+
+- Configured Page, Block, Attachment, and Feed displays.
+- Implemented exposed filters and grouped filter options.
+- Configured contextual filters with default values.
+- Implemented sorting and pagination.
+- Enabled AJAX for dynamic filtering.
+- Configured relationships between content and taxonomy.
+- Implemented aggregation to display published article counts by category.
+- Used SQL query preview to inspect View queries.
+- Configured REST export to expose news content through an API.
+
+### 3.2 Important Views and Endpoints
+
+| Feature | Path / Configuration |
+|---|---|
+| Latest News | `/latest-news` |
+| RSS Feed | `/rss.xml` |
+| News REST API | `/api/news` |
+| Category Article Statistics | Published article count by category |
+| Most Read | Grouped news listings |
+| Top Headlines | Attachment display |
+| Related News | Contextual filtering |
+| Latest News Block | Block display |
+
+### 3.3 Advanced Views Concepts
+
+The assignment covered:
+
+- View displays and display configuration.
+- Exposed and grouped filters.
+- Contextual filters and default values.
+- Relationships and aggregation.
+- Sorting and pagination.
+- AJAX-based filtering.
+- SQL query analysis.
+- REST export configuration.
+
+---
 
 ## Technology Stack
 
-- **CMS:** Drupal 11
-- **Local Development:** Lando
-- **PHP:** 8.4
-- **Database:** MySQL 8.0
-- **Dependency Management:** Composer 2
-- **Command-Line Tool:** Drush 13
-- **Coding Standards:** PHP_CodeSniffer (PHPCS), Drupal, DrupalPractice
-- **Version Control:** Git and GitHub
+| Technology / Module | Purpose |
+|---|---|
+| Drupal 11 | Content management system |
+| PHP 8.4 | Backend runtime |
+| MySQL 8.0 | Database |
+| Lando | Local development environment |
+| Composer 2 | Dependency management |
+| Drush 13 | Drupal command-line administration |
+| Drupal Views | Content listings, filtering, and display |
+| Paragraphs | Reusable content components |
+| Layout Builder | Page layout configuration |
+| Content Moderation | Editorial workflow |
+| Pathauto | Automatic URL alias generation |
+| Token | Dynamic token support |
+| Admin Toolbar | Improved administration navigation |
+| Superfish | Navigation menus |
+| Metatag | Metadata management |
+| Git and GitHub | Version control and collaboration |
 
-## Prerequisites
+---
 
-Ensure the following tools are installed:
+## Local Development Setup
+
+### Prerequisites
 
 - Docker Desktop
-- Lando
+- WSL with Ubuntu or a compatible terminal
 - Git
-- Composer
-- WSL (Ubuntu) or a compatible terminal
-
-## Project Setup
+- Lando
 
 ### 1. Clone the Repository
 
 ```bash
-git clone -b feature/drupal-assignment-1 https://github.com/anshika004saini-ux/Drupal-Assignment.git
+git clone -b feature/drupal-assignment-2-news-website https://github.com/anshika004saini-ux/Drupal-Assignment.git
+```
 
+### 2. Navigate to the Project Directory
+
+```bash
 cd Drupal-Assignment
 ```
 
-### 2. Start the Lando Environment
+### 3. Start the Lando Environment
 
 ```bash
 lando start
 ```
 
-This starts the Drupal application and MySQL database containers.
-
-### 3. Install Composer Dependencies
+### 4. Install Composer Dependencies
 
 ```bash
 lando composer install
 ```
 
-This installs Drupal core, Drush, contributed modules, and other project dependencies defined in `composer.lock`.
+### 5. Install Drupal or Import Configuration
 
-### 4. Verify the Drupal Environment
+For a fresh installation with the committed configuration:
+
+```bash
+lando drush site:install --existing-config -y
+```
+
+For an existing Drupal installation:
+
+```bash
+lando drush cim -y
+```
+
+### 6. Clear Drupal Cache
+
+```bash
+lando drush cr
+```
+
+### 7. Verify the Drupal Environment
 
 ```bash
 lando drush status
 ```
 
-Check that Drupal can bootstrap successfully and that the database connection is available.
+### Local Website URL
 
-### 5. Verify Configuration Sync Settings
+https://drupal-news.lndo.site/
 
-The Drupal configuration sync directory is configured in `web/sites/default/settings.php`:
+**Note:** Local environment-specific settings and database configuration may require separate setup when using a fresh environment.
 
-```php
-$settings['config_sync_directory'] = '../config/sync';
-```
-
-Ensure the local settings file contains the correct Lando database configuration and the configuration sync directory setting. Local settings files are not committed to Git.
-
-### 6. Import Existing Configuration
-
-After the Drupal site is installed and the database is configured, import the committed configuration:
-
-```bash
-lando drush cim -y
-lando drush cr
-```
-
-This imports configuration from `config/sync` and rebuilds Drupal caches.
-
-## Lando Configuration
-
-The project uses the following `.lando.yml` configuration:
-
-```yaml
-name: drupal-assignment
-recipe: drupal11
-config:
-  php: "8.4"
-  via: apache:2.4
-  database: mysql:8.0
-  composer_version: 2-latest
-  drush: ^13
-  webroot: web
-```
-
-## Contributed Modules
-
-The following contributed modules were installed using Composer and enabled using Drush.
-
-| Module | Purpose |
-|---|---|
-| Admin Toolbar | Provides an improved administrative toolbar with dropdown menus. |
-| Admin Toolbar Extra Tools | Adds additional administrative shortcuts. |
-| Pathauto | Automatically generates URL aliases for Drupal content. |
-| Token | Provides reusable dynamic tokens used by other modules. |
-| Chaos Tool Suite (CTools) | Provides supporting APIs and tools used by contributed modules. |
-
-### Installation Commands
-
-```bash
-lando composer require drupal/admin_toolbar
-lando drush en admin_toolbar admin_toolbar_tools -y
-
-lando composer require drupal/pathauto
-lando drush en pathauto -y
-```
-
-Token and CTools were installed as dependencies.
-
-## Drush Commands
-
-The following Drush commands were practised during the assignment.
-
-| Command | Description |
-|---|---|
-| `lando drush status` | Displays Drupal, PHP, Drush, and database status. |
-| `lando drush cr` | Rebuilds Drupal caches. |
-| `lando drush uli` | Generates a one-time login link. |
-| `lando drush cex -y` | Exports active configuration to the sync directory. |
-| `lando drush cim -y` | Imports configuration from the sync directory. |
-| `lando drush cget system.site` | Displays a configuration value. |
-| `lando drush cset system.site slogan "Learning Drupal 11"` | Updates the site slogan. |
-| `lando drush watchdog:show` | Displays recent Drupal log messages. |
-| `lando drush updb -y` | Runs pending database updates. |
+---
 
 ## Configuration Management
 
-Drupal configuration management was configured to store exported configuration in:
+Drupal configuration is maintained in the `config/sync/` directory.
 
-```text
-config/sync/
-```
-
-The configuration sync directory is defined in `web/sites/default/settings.php`.
-
-Important commands:
+The following Drush commands were used for configuration management.
 
 **Export configuration:**
 
@@ -160,168 +267,63 @@ lando drush cex -y
 lando drush cim -y
 ```
 
-**View site configuration:**
+**Rebuild cache:**
 
 ```bash
-lando drush cget system.site
+lando drush cr
 ```
 
-**Update site configuration:**
+Configuration changes were exported and version-controlled through Git.
 
-```bash
-lando drush cset system.site slogan "Learning Drupal 11"
-```
-
-Exported configuration files are tracked in Git so that configuration changes can be shared and reproduced across environments.
-
-## Custom Module: Hello World
-
-A custom Drupal module named `hello_world` was created under:
-
-```text
-web/modules/custom/hello_world/
-```
-
-The module contains:
-
-- `hello_world.info.yml` – Defines the custom module.
-- `hello_world.module` – Implements `hook_help()` to display a help message.
-
-The module was enabled using:
-
-```bash
-lando drush en hello_world -y
-```
-
-The module's help page can be accessed at:
-
-```text
-/admin/help/hello_world
-```
-
-## PHP CodeSniffer (PHPCS)
-
-PHPCS and Drupal coding standards were configured using Composer.
-
-Installed development tools include:
-
-- PHP_CodeSniffer
-- Drupal Coder
-- Drupal coding standard
-- DrupalPractice coding standard
-
-To verify the available coding standards:
-
-```bash
-vendor/bin/phpcs -i
-```
-
-### Run Drupal Coding Standard
-
-```bash
-vendor/bin/phpcs --standard=Drupal --extensions=module web/modules/custom/hello_world
-```
-
-### Run DrupalPractice Coding Standard
-
-```bash
-vendor/bin/phpcs --standard=DrupalPractice --extensions=module web/modules/custom/hello_world
-```
-
-Both checks completed without coding standard violations for the sample custom module.
-
-## Fresh Clone Validation
-
-The project was tested separately using a fresh clone to verify that the environment and committed configuration could be reproduced.
-
-The validation included:
-
-- Cloning the repository into a separate directory.
-- Starting the Lando environment using `lando start`.
-- Installing project dependencies using `lando composer install`.
-- Checking Drupal bootstrap and database connectivity using `lando drush status`.
-- Importing configuration using `lando drush cim -y`.
-- Verifying the contributed modules and custom module.
-- Running database updates using `lando drush updb -y`.
-- Confirming that no pending database updates remained.
+---
 
 ## Git Workflow
 
-The assignment was developed using a dedicated feature branch.
+The assignments were developed using dedicated feature branches and GitHub Pull Requests.
 
-To switch to the existing feature branch:
+### Assignments 2 and 3
 
-```bash
-git checkout feature/drupal-assignment-1
-```
+- **Branch:** `feature/drupal-assignment-2-news-website`
+- **Project:** Drupal News Website and Advanced Views
+- [View Assignments 2 and 3 – Project Branch](https://github.com/anshika004saini-ux/Drupal-Assignment/tree/feature/drupal-assignment-2-news-website)
 
-Changes were committed and pushed to GitHub.
+### GitHub Repository
 
-**Repository:**
+[Drupal-Assignment](https://github.com/anshika004saini-ux/Drupal-Assignment)
 
-https://github.com/anshika004saini-ux/Drupal-Assignment
-
-**Pull Request:**
-
-https://github.com/anshika004saini-ux/Drupal-Assignment/pull/1
+---
 
 ## AI Usage
 
-AI was used as a learning assistant to understand Drupal concepts, commands, configuration management, and errors encountered during development. Commands and implementation steps were reviewed and executed manually.
+The project followed the AI-0 Tutor approach wherever specified by the assignment guidelines.
 
-The following reusable tutor prompts demonstrate the AI-assisted learning approach.
+AI assistance was used to:
 
-### Prompt 1: Drupal 11 and Lando Setup
+- Understand Drupal concepts and site-building workflows.
+- Understand Composer and Drush commands.
+- Troubleshoot configuration and environment-related errors.
+- Understand Drupal Views, contextual filters, relationships, and aggregation.
+- Understand AJAX, pagination, sorting, and REST export configuration.
 
-```text
-Act as a Drupal 11 mentor for a beginner.
+Implementation decisions and configuration were checked and tested in the Drupal environment.
 
-Guide me through setting up a Drupal 11 project using Composer and Lando with the drupal11 recipe.
+No custom PHP, Twig template, CSS, or JavaScript files were developed for the site-building assignments. Drupal configuration and contributed modules were used to implement the required functionality.
 
-Explain the purpose of each command before asking me to execute it. Guide me through the project setup, Lando configuration, Composer dependencies, and Drupal installation.
-
-Give me only one step at a time. Wait for my terminal output before proceeding. If an error occurs, explain its cause and help me troubleshoot it.
-
-Do not write automation scripts or complete the assignment on my behalf. Help me understand what I am doing.
-```
-
-### Prompt 2: Git, Composer, Contributed Modules, and Drush
-
-```text
-Act as an experienced Drupal developer and guide me through the following Drupal 11 tasks:
-
-1. Initialize and configure a Git repository.
-2. Create a Drupal-compatible .gitignore file.
-3. Create and work on a feature branch.
-4. Install Admin Toolbar and Pathauto using Composer.
-5. Enable contributed modules using Drush.
-6. Practise important Drush commands, including status, cr, uli, cex, cim, cget, cset, watchdog:show, and updb.
-
-Explain each command, its purpose, and its expected output in beginner-friendly language.
-
-Give me one command at a time and wait for my output. Help me understand the underlying Drupal concepts instead of simply providing commands to copy.
-```
-
-### Prompt 3: Configuration Management, Custom Modules, and PHPCS
-
-```text
-Act as a Drupal 11 technical mentor.
-
-Guide me through these tasks step by step:
-
-1. Configure Drupal configuration management using config/sync.
-2. Understand configuration export and import using Drush.
-3. Create a simple custom Drupal module.
-4. Understand and implement hook_help().
-5. Install and configure PHP_CodeSniffer and Drupal Coder.
-6. Run Drupal and DrupalPractice coding standards against the custom module.
-7. Prepare a README.md and validate the project using a fresh Git clone.
-
-Explain the purpose of every file, configuration setting, and command. Wait for my output after each step.
-
-Help me verify relevant implementation details against official Drupal documentation at drupal.org. Do not assume a task is complete without checking its result.
-```
+---
 
 ## Project Outcome
 
-The assignment demonstrates a Drupal 11 development environment configured with Lando, Composer, and Drush; contributed and custom modules; configuration management; Git-based version control; and PHPCS validation using Drupal coding standards.
+Successfully completed Assignments 2 and 3, covering:
+
+- Drupal 11 news website development.
+- Content types, fields, taxonomy, and Paragraphs.
+- Layout Builder and homepage configuration.
+- Editorial roles and content moderation workflows.
+- Drupal Views and multiple display types.
+- Exposed and contextual filters.
+- Relationships and aggregation.
+- AJAX, pagination, and sorting.
+- RSS feed and REST API configuration.
+- Configuration management using Drush and Git.
+
+The project demonstrates practical experience with Drupal site building, content architecture, editorial workflows, advanced Views, and configuration management.

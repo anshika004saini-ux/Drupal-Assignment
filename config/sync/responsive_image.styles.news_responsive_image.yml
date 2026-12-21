@@ -1,0 +1,25 @@
+uuid: c3d36fcd-de7b-40f2-9b18-12d054cb414d
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.new_card
+    - image.style.news_hero
+    - image.style.news_thumbnail
+  theme:
+    - olivero
+id: news_responsive_image
+label: 'News Responsive Image'
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: news_hero
+    breakpoint_id: olivero.grid-max
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: new_card
+    breakpoint_id: olivero.grid-md
+    multiplier: 1x
+breakpoint_group: olivero
+fallback_image_style: news_thumbnail

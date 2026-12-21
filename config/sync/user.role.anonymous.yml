@@ -1,4 +1,4 @@
-uuid: 9c59f169-cc99-4be6-a200-04a64e2b9431
+uuid: 14501f1f-65e6-4628-b321-6c749868dbcb
 langcode: en
 status: true
 dependencies:
@@ -6,6 +6,8 @@ dependencies:
     - filter.format.restricted_html
   module:
     - filter
+    - media
+    - search
     - system
 _core:
   default_config_hash: Tus1ZTNXKIOnrennR1hnTbc7wUPBXHTUm5UdCpEhJSk
@@ -15,4 +17,7 @@ weight: 0
 is_admin: false
 permissions:
   - 'access content'
+  - 'search content'
+  - 'use advanced search'
   - 'use text format restricted_html'
+  - 'view media'

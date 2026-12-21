@@ -6,3 +6,9 @@
 /web/sites/*/files/
 /web/sites/*/settings*.php
 /web/sites/*/services*.yml
+/web/libraries/
+/drupal-news-backup.sql.gz
+/drupal-news-*.sql
+/drupal-news-*.sql.gz
+
+/private/

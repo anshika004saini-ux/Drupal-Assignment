@@ -1,0 +1,18 @@
+uuid: 45a389bf-f0fb-4907-bab6-ee29b0ecc3ed
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.news_article
+id: node.news_article.title
+field_name: title
+entity_type: node
+bundle: news_article
+label: Headline
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

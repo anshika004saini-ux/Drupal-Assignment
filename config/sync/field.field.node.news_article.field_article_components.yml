@@ -1,0 +1,46 @@
+uuid: 5db91b85-bcf2-414e-b31d-eecd8bd74905
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_article_components
+    - node.type.news_article
+    - paragraphs.paragraphs_type.image
+    - paragraphs.paragraphs_type.quote
+    - paragraphs.paragraphs_type.related_news
+    - paragraphs.paragraphs_type.text
+  module:
+    - entity_reference_revisions
+id: node.news_article.field_article_components
+field_name: field_article_components
+entity_type: node
+bundle: news_article
+label: 'Article Components'
+description: 'Add text, images, quotes, and related news sections to your article.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      text: text
+      image: image
+      quote: quote
+      related_news: related_news
+    negate: 0
+    target_bundles_drag_drop:
+      image:
+        weight: 5
+        enabled: true
+      quote:
+        weight: 6
+        enabled: true
+      related_news:
+        weight: 7
+        enabled: true
+      text:
+        weight: 2
+        enabled: true
+field_type: entity_reference_revisions

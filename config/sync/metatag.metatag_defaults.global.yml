@@ -1,0 +1,24 @@
+uuid: 1c4d2f9b-694f-4991-b1c0-993fc87ad5fd
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sL588ui1E_8-2c_UupwyYxcqX2OVyMFp3HTLbbFqvPc
+id: global
+label: Global
+tags:
+  abstract: 'Latest news, breaking stories and updates across India and the world.'
+  canonical_url: '[current-page:url]'
+  description: 'A reliable source for the latest news, breaking stories and updates across India and the world.'
+  keywords: 'News, India, World News, Breaking News, Business, Technology, Sports'
+  og_description: 'Article Summary token'
+  og_locale: en_IN
+  og_site_name: '[site:name]'
+  og_title: '[node:title]'
+  og_type: article
+  og_url: '[current-page:url]'
+  robots: 'index, follow, max-image-preview:large'
+  title: '[current-page:title] | [site:name]'
+  twitter_cards_description: 'Article Summary token'
+  twitter_cards_title: '[node:title]'
+  twitter_cards_type: summary_large_image

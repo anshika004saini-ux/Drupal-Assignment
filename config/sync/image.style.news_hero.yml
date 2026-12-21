@@ -1,0 +1,15 @@
+uuid: 75439d78-ee27-4937-9c51-d24b9da12325
+langcode: en
+status: true
+dependencies: {  }
+name: news_hero
+label: 'News Hero'
+effects:
+  64a5e5d6-866c-44d5-9494-c4064b21d19d:
+    uuid: 64a5e5d6-866c-44d5-9494-c4064b21d19d
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 1600
+      height: 900
+      anchor: center-center

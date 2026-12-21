@@ -1,12 +1,15 @@
-uuid: 5f9bac6d-ab70-4d39-a863-aa208fa12bef
+uuid: ef9fa910-4aff-43f8-9961-763d07c9fdf6
 langcode: en
 status: true
 dependencies:
   config:
     - filter.format.basic_html
+    - filter.format.webform_default
   module:
     - file
     - filter
+    - media
+    - search
     - system
 _core:
   default_config_hash: wkW7P5A53YhGmsgamrmTbfwpZrqdnPYiJdoAZQtdmJg
@@ -17,4 +20,8 @@ is_admin: false
 permissions:
   - 'access content'
   - 'delete own files'
+  - 'search content'
+  - 'use advanced search'
   - 'use text format basic_html'
+  - 'use text format webform_default'
+  - 'view media'

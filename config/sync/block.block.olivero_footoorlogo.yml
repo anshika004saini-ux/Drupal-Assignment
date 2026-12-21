@@ -1,0 +1,23 @@
+uuid: 86180245-fe87-4965-bff3-96a5ce306a89
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:00ef307d-f01e-4977-9050-8e08fb50128a'
+  module:
+    - block_content
+  theme:
+    - olivero
+id: olivero_footoorlogo
+theme: olivero
+region: footer_top
+weight: -9
+provider: null
+plugin: 'block_content:00ef307d-f01e-4977-9050-8e08fb50128a'
+settings:
+  id: 'block_content:00ef307d-f01e-4977-9050-8e08fb50128a'
+  label: 'footoor logo'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

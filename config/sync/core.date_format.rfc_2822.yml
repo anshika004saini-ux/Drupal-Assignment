@@ -1,0 +1,8 @@
+uuid: a5f4f22c-dd80-451a-9a0a-f657563143e1
+langcode: en
+status: true
+dependencies: {  }
+id: rfc_2822
+label: 'RFC 2822'
+locked: false
+pattern: 'D, d M Y H:i:s O'

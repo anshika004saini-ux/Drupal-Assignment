@@ -1,0 +1,458 @@
+uuid: ada4d3af-a712-426d-84f2-c79b796e60a5
+langcode: en
+status: open
+dependencies:
+  module:
+    - honeypot
+third_party_settings:
+  honeypot:
+    honeypot: true
+    time_restriction: true
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: submit_a_news_tip
+title: 'Share Your Story'
+description: '<p><code><span>Collect news tips and story leads from readers for editorial review</span></code></p>'
+categories: {  }
+elements: |-
+  story_details:
+    '#type': webform_wizard_page
+    '#title': 'Story Details'
+    '#open': true
+    '#next_button_label': Next
+    story_headline:
+      '#type': textfield
+      '#title': 'Story Headline'
+      '#placeholder': 'Enter Story Headline'
+      '#required': true
+      '#required_error': 'Please Give Some Story Headline'
+    news_category:
+      '#type': select
+      '#title': 'News Category'
+      '#options':
+        India: India
+        world: world
+        Business: Business
+        Technology: Technology
+        Sports: Sports
+        Entertainment: Entertainment
+      '#required': true
+      '#required_error': 'Please Select News Category Details.'
+    location:
+      '#type': textfield
+      '#title': Location
+      '#placeholder': 'Enter your Location'
+      '#required': true
+      '#required_error': 'Please fill the Location details.'
+    incident_date:
+      '#type': date
+      '#title': 'Incident Date'
+      '#placeholder': 'Enter Incident Date'
+      '#required': true
+      '#required_error': 'Please enter Incident Date'
+    story_description:
+      '#type': textarea
+      '#title': 'Story Description'
+      '#placeholder': 'Story Description.....'
+      '#required': true
+      '#counter_type': word
+      '#counter_maximum': 200
+      '#counter_maximum_message': 'Max 200 words.'
+  evidence_verification:
+    '#type': webform_wizard_page
+    '#title': 'Evidence & Verification'
+    '#open': true
+    '#prev_button_label': 'Back '
+    '#next_button_label': Next
+    source_of_information:
+      '#type': select
+      '#title': 'Source of Information'
+      '#options':
+        eyewitness: Eyewitness
+        local_resident: 'Local Resident'
+        official_source: 'Official Source'
+        social_media: 'Social Media'
+        other: Other
+      '#required': true
+    personally_witnessed:
+      '#type': radios
+      '#title': 'Personally Witnessed'
+      '#options':
+        'Yes': 'Yes'
+        'No': 'No'
+      '#required': true
+      '#required_error': 'Please fill the details.'
+    evidence_available:
+      '#type': radios
+      '#title': 'Evidence Available'
+      '#options':
+        'yes': 'Yes'
+        'no': 'No'
+      '#required': true
+      '#required_error': 'Please fill the details.'
+    upload_evidence:
+      '#type': managed_file
+      '#title': 'Upload Evidence'
+      '#multiple': 3
+      '#states':
+        visible:
+          ':input[name="evidence_available"]':
+            value: 'yes'
+      '#file_placeholder': '<p>Upload Evidence</p>'
+      '#max_filesize': '10'
+      '#file_extensions': 'jpg jpeg png pdf'
+    additional_information:
+      '#type': textarea
+      '#title': 'Additional Information'
+  contributor_details:
+    '#type': webform_wizard_page
+    '#title': 'Contributor Details'
+    '#open': true
+    '#prev_button_label': Back
+    '#next_button_label': Submit
+    full_name:
+      '#type': textfield
+      '#title': 'Full Name'
+      '#placeholder': 'Enter Your Full Name'
+      '#required': true
+      '#required_error': 'Please enter Your Name.'
+    email_address:
+      '#type': email
+      '#title': 'Email Address'
+      '#placeholder': 'Enter Your Email Address'
+      '#required': true
+      '#required_error': 'Please enter a valid email address.'
+    phone_number:
+      '#type': tel
+      '#title': 'Phone Number'
+      '#field_prefix': '+91'
+      '#minlength': 10
+      '#maxlength': 10
+      '#placeholder': 'Enter Your Phone Number'
+    contact_permission:
+      '#type': checkbox
+      '#title': 'Consent to Be Contacted.'
+      '#title_display': inline
+      '#required': true
+      '#required_error': 'Please Give Contact Permission.'
+    privacy_acknowledgement:
+      '#type': checkbox
+      '#title': 'I Agree to the Privacy Policy.'
+      '#title_display': inline
+      '#required': true
+      '#required_error': 'Please Give Privacy Acknowledgement.'
+    editorial_summary:
+      '#type': webform_computed_twig
+      '#title': 'Editorial Summary'
+      '#template': '{{ data.story_headline }} | {{ data.news_category }} | {{ data.location }}'
+      '#store': true
+      '#ajax': true
+    captcha:
+      '#type': captcha
+      '#captcha_type': recaptcha/reCAPTCHA
+  actions:
+    '#type': webform_actions
+    '#title': 'Submit button(s)'
+    '#submit__label': Share
+css: ''
+javascript: ''
+settings:
+  ajax: true
+  ajax_scroll_top: ''
+  ajax_progress_type: ''
+  ajax_effect: ''
+  ajax_speed: null
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  page_theme_name: ''
+  form_title: both
+  form_submit_once: false
+  form_open_message: ''
+  form_close_message: ''
+  form_exception_message: ''
+  form_previous_submissions: true
+  form_confidential: false
+  form_confidential_message: ''
+  form_disable_remote_addr: false
+  form_convert_anonymous: false
+  form_prepopulate: false
+  form_prepopulate_source_entity: false
+  form_prepopulate_source_entity_required: false
+  form_prepopulate_source_entity_type: ''
+  form_unsaved: false
+  form_disable_back: false
+  form_submit_back: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: false
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: default
+  form_access_denied_title: ''
+  form_access_denied_message: ''
+  form_access_denied_attributes: {  }
+  form_file_limit: ''
+  form_file_limit_message: ''
+  form_attributes: {  }
+  form_method: ''
+  form_action: ''
+  share: false
+  share_node: false
+  share_theme_name: ''
+  share_title: true
+  share_page_body_attributes: {  }
+  submission_label: ''
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: false
+  submission_excluded_elements: {  }
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
+  submission_views: {  }
+  submission_views_replace: {  }
+  submission_user_columns: {  }
+  submission_user_duplicate: false
+  submission_access_denied: default
+  submission_access_denied_title: ''
+  submission_access_denied_message: ''
+  submission_access_denied_attributes: {  }
+  previous_submission_message: ''
+  previous_submissions_message: ''
+  autofill: false
+  autofill_message: ''
+  autofill_excluded_elements: {  }
+  wizard_progress_bar: true
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_start_label: ''
+  wizard_preview_link: false
+  wizard_confirmation: true
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: ''
+  wizard_prev_button_label: ''
+  wizard_next_button_label: ''
+  wizard_toggle: false
+  wizard_toggle_show_label: ''
+  wizard_toggle_hide_label: ''
+  wizard_page_type: container
+  wizard_page_title_tag: h2
+  preview: 0
+  preview_label: ''
+  preview_title: ''
+  preview_message: ''
+  preview_attributes: {  }
+  preview_excluded_elements: {  }
+  preview_exclude_empty: true
+  preview_exclude_empty_checkbox: false
+  draft: none
+  draft_multiple: false
+  draft_auto_save: false
+  draft_saved_message: ''
+  draft_loaded_message: ''
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_title: ''
+  confirmation_message: ''
+  confirmation_attributes: {  }
+  confirmation_back: true
+  confirmation_back_label: ''
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: false
+  confirmation_exclude_token: false
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: null
+  limit_user_interval: null
+  limit_user_message: ''
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: none
+  purge_days: null
+  results_disabled: false
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+  view_any:
+    roles:
+      - administrator
+      - reviewer
+      - editor
+    users: {  }
+    permissions: {  }
+  update_any:
+    roles:
+      - administrator
+      - editor
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles:
+      - administrator
+      - editor
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  update_own:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  administer:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  test:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+handlers:
+  email:
+    id: email
+    handler_id: email
+    label: 'Editorial Team Notification'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 0
+    settings:
+      states:
+        - completed
+      to_mail: _default
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'New News Tip Received: [webform_submission:values:story_headline]'
+      body: '<p><span><strong>NEWSROOM | NEW STORY SUBMISSION</strong></span></p><p><span>A new reader-submitted news tip has been received and is awaiting editorial review.</span></p><p><span>Please find the submission details below.</span></p><p><span>Kindly review and verify the information before considering it for publication.</span></p><p>[webform_submission:values]</p><p><span><strong>Editorial Desk | Newsroom</strong></span></p><p>&nbsp;</p>'
+      excluded_elements:
+        incident_date: incident_date
+        story_description: story_description
+        personally_witnessed: personally_witnessed
+        upload_evidence: upload_evidence
+        phone_number: phone_number
+        contact_permission: contact_permission
+        privacy_acknowledgement: privacy_acknowledgement
+        editorial_summary: editorial_summary
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      langcode: ''
+      parameters: {  }
+      debug: false
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Contributor Confirmation Email'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 0
+    settings:
+      states:
+        - completed
+      to_mail: '[webform_submission:values:email_address]'
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Acknowledgement of News Tip Submission –'
+      body: '<p><span>Dear [webform_submission:values:full_name],</span></p><p><span>This is to acknowledge receipt of your news tip submitted to <strong>BBC News</strong>.</span></p><p><span><strong>Submission Details:</strong></span></p><ul><li data-list-item-id="e5c1e44c4902cfcd03d024f14eb3c244d"><span><strong>Story Headline:</strong> [webform_submission:values:story_headline]</span></li><li data-list-item-id="edf00db42eb7b5a3b9bc1b4116469f1d1"><span><strong>Date Received:</strong> [webform_submission:created]</span></li></ul><p><span>Your submission has been forwarded to the editorial team for review and verification. Should further information be required, we may contact you using the details provided.</span></p><p><span>Thank you for taking the time to share information with BBC News.</span></p><p><span>Regards,</span><br><span><strong>BBC News Editorial Team</strong></span></p>'
+      excluded_elements:
+        news_category: news_category
+        location: location
+        incident_date: incident_date
+        story_description: story_description
+        source_of_information: source_of_information
+        personally_witnessed: personally_witnessed
+        evidence_available: evidence_available
+        upload_evidence: upload_evidence
+        additional_information: additional_information
+        email_address: email_address
+        phone_number: phone_number
+        contact_permission: contact_permission
+        privacy_acknowledgement: privacy_acknowledgement
+        editorial_summary: editorial_summary
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      langcode: ''
+      parameters: {  }
+      debug: false
+variants: {  }

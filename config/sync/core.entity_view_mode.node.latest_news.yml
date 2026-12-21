@@ -1,0 +1,11 @@
+uuid: 047d9041-0306-483f-ab9e-da222dbd52d8
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.latest_news
+label: 'Latest News'
+description: null
+targetEntityType: node
+cache: true

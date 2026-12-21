@@ -1,0 +1,9 @@
+uuid: 58989c18-2181-4767-b3f8-3010f73cbdf0
+langcode: en
+status: true
+dependencies: {  }
+name: 'News Category'
+vid: news_category
+description: 'Categories for organizing news articles.'
+weight: 0
+new_revision: false
