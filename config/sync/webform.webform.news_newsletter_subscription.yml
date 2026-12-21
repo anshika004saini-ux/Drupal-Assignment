@@ -29,6 +29,9 @@ elements: |-
     '#title': 'I agree to receive news updates by email.'
     '#required': true
     '#required_error': 'Please agree to receive news updates before subscribing.'
+  captcha:
+    '#type': captcha
+    '#captcha_type': recaptcha/reCAPTCHA
   actions:
     '#type': webform_actions
     '#title': 'Submit button(s)'

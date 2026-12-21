@@ -1,0 +1,7 @@
+uuid: 8c181be1-36b0-4262-a1fd-fe8a3ebc2fdf
+langcode: en
+status: false
+dependencies: {  }
+formId: webform_submission_submit_a_news_tip_add_form
+captchaType: recaptcha/reCAPTCHA
+label: webform_submission_submit_a_news_tip_add_form
