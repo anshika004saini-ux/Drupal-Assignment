@@ -415,6 +415,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      title: Business
       style:
         type: default
         options:
@@ -427,6 +428,7 @@ display:
           relationship: none
           view_mode: teaser
       defaults:
+        title: false
         style: false
         row: false
         header: false
@@ -442,7 +444,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "<h1><strong>Business</strong></h1>\r\n<p>Follow business developments, market trends, corporate news and economic updates.</p>"
+            value: "<h1><strong>Markets, Economy & Corporate Affairs</strong></h1>\r\n<p>Follow business developments, market trends, corporate news and economic updates.</p>"
             format: basic_html
           tokenize: false
       display_extenders: {  }

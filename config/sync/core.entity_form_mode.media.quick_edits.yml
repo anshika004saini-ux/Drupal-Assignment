@@ -1,0 +1,11 @@
+uuid: 1a5c3984-7be7-4406-a1e6-33096c69892c
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.quick_edits
+label: 'Quick Edits'
+description: 'Simplified form for editing newsroom media assets.'
+targetEntityType: media
+cache: true

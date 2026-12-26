@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.taxonomy_term.full
-    - field.field.taxonomy_term.news_category.field_category_heading
     - taxonomy.vocabulary.news_category
   module:
     - text
@@ -19,12 +18,5 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 2
-    region: content
-  field_category_heading:
-    type: text_default
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 0
     region: content
 hidden: {  }

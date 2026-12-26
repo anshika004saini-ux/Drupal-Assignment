@@ -416,6 +416,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      title: Technology
       pager:
         type: none
         options:
@@ -432,6 +433,7 @@ display:
           relationship: none
           view_mode: teaser
       defaults:
+        title: false
         pager: false
         style: false
         row: false
@@ -448,7 +450,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "<h1><strong>Technology</strong></h1>\r\n<p>Discover the latest technology news, digital innovations and developments shaping the future.</p>\r\n"
+            value: "<h1><strong>Innovation & Digital Developments</strong></h1>\r\n<p>Discover the latest technology news, digital innovations and developments shaping the future.</p>\r\n"
             format: basic_html
           tokenize: false
       display_extenders: {  }

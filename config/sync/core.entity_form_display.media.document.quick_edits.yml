@@ -1,0 +1,37 @@
+uuid: cdaabd7e-57f4-456a-b0b6-4cc86357017e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.media.quick_edits
+    - field.field.media.document.field_media_document
+    - media.type.document
+  module:
+    - file
+_core:
+  default_config_hash: aewrRkePgJzdD5kPOq8JeMcKHs6yat49nE7ZeCQzQZg
+id: media.document.quick_edits
+targetEntityType: media
+bundle: document
+mode: quick_edits
+content:
+  field_media_document:
+    type: file_generic
+    weight: 0
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  path: true
+  status: true
+  uid: true

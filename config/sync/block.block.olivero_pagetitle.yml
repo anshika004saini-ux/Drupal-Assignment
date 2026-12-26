@@ -1,0 +1,24 @@
+uuid: 33754f4f-e22f-484f-8ea1-df0ad7eaa8a1
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - olivero
+id: olivero_pagetitle
+theme: olivero
+region: content
+weight: -12
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: "<front>\r\n/about-us\r\n/newsletter\r\n/form/submit-a-news-tip\r\n/contact\r\n/contact-us\r\n/newsroom-asset-library"

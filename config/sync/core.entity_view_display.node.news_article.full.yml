@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.base_field_override.node.news_article.title
     - core.entity_view_mode.node.full
     - field.field.node.news_article.field_article_body
     - field.field.node.news_article.field_article_components
@@ -25,33 +24,6 @@ third_party_settings:
     enabled: true
     allow_custom: true
     sections:
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'headline section'
-          context_mapping: {  }
-        components:
-          095b0061-358d-439e-9797-ae0520cadcea:
-            uuid: 095b0061-358d-439e-9797-ae0520cadcea
-            region: content
-            configuration:
-              id: 'field_block:node:news_article:title'
-              label: Headline
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: string
-                label: hidden
-                settings:
-                  link_to_entity: true
-                  link_rel: canonical
-                third_party_settings: {  }
-            weight: 0
-            additional: {  }
-        third_party_settings: {  }
       -
         layout_id: layout_onecol
         layout_settings:

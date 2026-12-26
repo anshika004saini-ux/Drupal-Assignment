@@ -441,7 +441,9 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      title: India
       defaults:
+        title: false
         header: false
       display_description: ''
       header:
@@ -455,7 +457,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "<h1><strong>India<h1></strong>\r\n<p>Explore the latest news, developments and important stories from across India.</p>"
+            value: "<h1><strong>National News & Developments</strong></h1>\r\n<p>Explore the latest news, developments and important stories from across India.</p>"
             format: basic_html
           tokenize: false
       display_extenders: {  }

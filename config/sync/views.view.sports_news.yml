@@ -30,7 +30,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: 'Sports News'
+      title: Sports
       fields:
         field_hero_image:
           id: field_hero_image
@@ -463,7 +463,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "<h1><strong>Sports</strong></h1>\r\n<p>\tGet the latest sports news, match updates, results and stories from the world of sport.</p>"
+            value: "<h1><strong>Sports News & Competition Updates</strong></h1>\r\n<p>\tGet the latest sports news, match updates, results and stories from the world of sport.</p>"
             format: basic_html
           tokenize: false
       display_extenders: {  }
