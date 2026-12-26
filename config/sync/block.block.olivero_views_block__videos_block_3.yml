@@ -1,0 +1,29 @@
+uuid: ce646516-1ec4-403a-bd04-85dae28f48b8
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.videos
+  module:
+    - system
+    - views
+  theme:
+    - olivero
+id: olivero_views_block__videos_block_3
+theme: olivero
+region: content
+weight: -12
+provider: null
+plugin: 'views_block:videos-block_3'
+settings:
+  id: 'views_block:videos-block_3'
+  label: 'India '
+  label_display: visible
+  provider: views
+  views_label: 'India '
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /videos

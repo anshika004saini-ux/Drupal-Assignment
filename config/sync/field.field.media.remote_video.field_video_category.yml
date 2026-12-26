@@ -1,0 +1,29 @@
+uuid: 6de5f97f-7f08-42bb-9513-eba913070e42
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_video_category
+    - media.type.remote_video
+    - taxonomy.vocabulary.video_categories
+id: media.remote_video.field_video_category
+field_name: field_video_category
+entity_type: media
+bundle: remote_video
+label: 'Video Category'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      video_categories: video_categories
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

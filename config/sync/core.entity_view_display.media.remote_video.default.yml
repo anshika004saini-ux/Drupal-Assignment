@@ -4,9 +4,12 @@ status: true
 dependencies:
   config:
     - field.field.media.remote_video.field_media_oembed_video
+    - field.field.media.remote_video.field_video_category
+    - field.field.media.remote_video.field_video_description
     - media.type.remote_video
   module:
     - media
+    - text
 _core:
   default_config_hash: ZdPcl2hPxl5pgv3pI-07R7h51OjeUeKJTy-ab1NfM34
 id: media.remote_video.default
@@ -25,8 +28,16 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_video_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
 hidden:
   created: true
+  field_video_category: true
   name: true
   thumbnail: true
   uid: true

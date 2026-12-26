@@ -1,0 +1,29 @@
+uuid: 827614ea-8c49-4c3a-827f-006f0ca08726
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.videos
+  module:
+    - system
+    - views
+  theme:
+    - olivero
+id: olivero_views_block__videos_block_5
+theme: olivero
+region: content
+weight: -10
+provider: null
+plugin: 'views_block:videos-block_5'
+settings:
+  id: 'views_block:videos-block_5'
+  label: Technology
+  label_display: visible
+  provider: views
+  views_label: Technology
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/videos\r\n"

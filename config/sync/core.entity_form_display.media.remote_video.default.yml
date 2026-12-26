@@ -4,10 +4,13 @@ status: true
 dependencies:
   config:
     - field.field.media.remote_video.field_media_oembed_video
+    - field.field.media.remote_video.field_video_category
+    - field.field.media.remote_video.field_video_description
     - media.type.remote_video
   module:
     - media
     - path
+    - text
 _core:
   default_config_hash: pM8mGlwfpvfG_y5tZn0lGAXFLXz2_yKkL7MvWZsRqdA
 id: media.remote_video.default
@@ -24,6 +27,20 @@ content:
   field_media_oembed_video:
     type: oembed_textfield
     weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_video_category:
+    type: options_select
+    weight: 101
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_video_description:
+    type: text_textfield
+    weight: 102
     region: content
     settings:
       size: 60
