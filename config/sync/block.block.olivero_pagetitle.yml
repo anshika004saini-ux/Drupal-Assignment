@@ -9,7 +9,7 @@ dependencies:
 id: olivero_pagetitle
 theme: olivero
 region: content
-weight: -12
+weight: -15
 provider: null
 plugin: page_title_block
 settings:

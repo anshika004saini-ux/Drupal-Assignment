@@ -1,0 +1,29 @@
+uuid: baf59d58-3fae-4e9a-92ac-733078f629e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.videos
+  module:
+    - system
+    - views
+  theme:
+    - olivero
+id: olivero_views_block__videos_block_4
+theme: olivero
+region: content
+weight: -11
+provider: null
+plugin: 'views_block:videos-block_4'
+settings:
+  id: 'views_block:videos-block_4'
+  label: Business
+  label_display: visible
+  provider: views
+  views_label: Business
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /videos

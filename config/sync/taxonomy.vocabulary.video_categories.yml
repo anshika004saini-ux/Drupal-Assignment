@@ -1,0 +1,9 @@
+uuid: d83e8b19-c862-424c-a6e4-6ad298234638
+langcode: en
+status: true
+dependencies: {  }
+name: 'Video Categories'
+vid: video_categories
+description: '- Categories for organizing newsroom video content.'
+weight: 0
+new_revision: false

@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_form_mode.media.media_library
     - field.field.media.remote_video.field_media_oembed_video
+    - field.field.media.remote_video.field_video_category
+    - field.field.media.remote_video.field_video_description
     - media.type.remote_video
 _core:
   default_config_hash: TBgPW-uaXRaICBwLaVc16rXpRiLSknDIdF9q0XL7qso
@@ -16,6 +18,8 @@ content: {  }
 hidden:
   created: true
   field_media_oembed_video: true
+  field_video_category: true
+  field_video_description: true
   name: true
   path: true
   status: true

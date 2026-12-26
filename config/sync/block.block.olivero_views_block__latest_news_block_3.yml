@@ -12,7 +12,7 @@ dependencies:
 id: olivero_views_block__latest_news_block_3
 theme: olivero
 region: content
-weight: -10
+weight: -7
 provider: null
 plugin: 'views_block:latest_news-block_3'
 settings:

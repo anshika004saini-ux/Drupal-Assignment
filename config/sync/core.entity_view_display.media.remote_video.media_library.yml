@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_view_mode.media.media_library
     - field.field.media.remote_video.field_media_oembed_video
+    - field.field.media.remote_video.field_video_category
+    - field.field.media.remote_video.field_video_description
     - image.style.medium
     - media.type.remote_video
   module:
@@ -30,5 +32,7 @@ content:
 hidden:
   created: true
   field_media_oembed_video: true
+  field_video_category: true
+  field_video_description: true
   name: true
   uid: true
