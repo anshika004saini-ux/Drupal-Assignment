@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.taxonomy_term.news_category.field_category_heading
     - taxonomy.vocabulary.news_category
   module:
     - path
@@ -16,14 +15,6 @@ content:
   description:
     type: text_textfield
     weight: 0
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-  field_category_heading:
-    type: text_textfield
-    weight: 102
     region: content
     settings:
       size: 60

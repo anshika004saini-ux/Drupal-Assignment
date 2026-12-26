@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.taxonomy_term.news_category.field_category_heading
     - taxonomy.vocabulary.news_category
   module:
     - text
@@ -18,12 +17,5 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 1
-    region: content
-  field_category_heading:
-    type: text_default
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 2
     region: content
 hidden: {  }

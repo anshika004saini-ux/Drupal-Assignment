@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies: {  }
 name: new_card
-label: 'New Card'
+label: 'News Card'
 effects:
   2027d13e-cff2-4b8b-b869-ccb1e193f554:
     uuid: 2027d13e-cff2-4b8b-b869-ccb1e193f554
@@ -11,5 +11,11 @@ effects:
     weight: 1
     data:
       width: 800
-      height: 533
+      height: 600
       anchor: center-center
+  7a1e287a-55cd-4737-832d-72ab6fc2265f:
+    uuid: 7a1e287a-55cd-4737-832d-72ab6fc2265f
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

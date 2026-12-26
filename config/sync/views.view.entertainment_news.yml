@@ -30,7 +30,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: 'Entertainment News'
+      title: Entertainment
       fields:
         title:
           id: title
@@ -584,7 +584,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "<h1><strong>Entertainment</strong></h1>\r\n<p>Explore the latest entertainment news, films, television, culture and celebrity updates</p>"
+            value: "<h1><strong>Film, Television & Popular Culture</strong></h1>\r\n<p>Explore the latest entertainment news, films, television, culture and celebrity updates</p>"
             format: basic_html
           tokenize: false
       display_extenders: {  }

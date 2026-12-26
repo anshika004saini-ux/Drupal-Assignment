@@ -689,7 +689,7 @@ display:
       pager:
         type: some
         options:
-          offset: 3
+          offset: 1
           items_per_page: 3
       sorts:
         created:
@@ -1665,10 +1665,24 @@ display:
     display_options:
       title: 'Latest News'
       pager:
-        type: some
+        type: mini
         options:
           offset: 1
+          pagination_heading_level: h4
           items_per_page: 10
+          total_pages: null
+          id: 0
+          tags:
+            next: ››
+            previous: ‹‹
+          expose:
+            items_per_page: false
+            items_per_page_label: 'Items per page'
+            items_per_page_options: '5, 10, 25, 50'
+            items_per_page_options_all: false
+            items_per_page_options_all_label: '- All -'
+            offset: false
+            offset_label: Offset
       sorts:
         created:
           id: created
@@ -1748,7 +1762,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "<h1><strong>Latest News</strong></h1>\r\n<p>The latest developments, reporting and stories shaping India and the world.</p>"
+            value: "<h1><strong>Recent Reports & Top Stories</strong></h1>\r\n<p>The latest developments, reporting and stories shaping India and the world.</p>"
             format: basic_html
           tokenize: false
       display_extenders: {  }
@@ -1758,6 +1772,7 @@ display:
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
+        - url.query_args
         - 'url.query_args:sort_by'
         - 'url.query_args:sort_order'
         - 'user.node_grants:view'
